@@ -77,7 +77,7 @@ export function SignInProblem({ error }: { error: string }) {
     },
     config: {
       title: "Sign-in isn't configured",
-      body: "Supabase settings or the owner email are missing from .env.local. Follow README → Setup, then restart the dev server.",
+      body: "The Supabase address, its public key or APP_OWNER_EMAIL is missing. On Vercel: Settings → Environment Variables, then redeploy. Locally: .env.local, then restart the dev server.",
     },
   };
   const message = messages[error];

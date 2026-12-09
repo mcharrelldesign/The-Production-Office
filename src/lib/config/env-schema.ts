@@ -35,6 +35,15 @@ export class ConfigurationError extends Error {
   }
 }
 
+/**
+ * The Supabase public key. Vercel's Supabase integration names it ..._ANON_KEY; newer
+ * dashboards call it the publishable key. Both are the public, RLS-bound key, never the
+ * secret one. Read literally, so Next can inline them in browser bundles.
+ */
+export function publicSupabaseKey(publishable: string | undefined, anon: string | undefined): string | undefined {
+  return publishable?.trim() || anon?.trim() || undefined;
+}
+
 /** Validate raw environment values. Error messages name variables, never values. */
 export function parseEnv(raw: Record<string, string | undefined>): AppEnv {
   const result = schema.safeParse(raw);

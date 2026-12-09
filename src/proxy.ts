@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { isPublicPath, HOME_PATH } from "@/lib/auth/rules";
+import { publicSupabaseKey } from "@/lib/config/env-schema";
 
 /**
  * Runs before every page request:
@@ -10,7 +11,10 @@ import { isPublicPath, HOME_PATH } from "@/lib/auth/rules";
  */
 export async function proxy(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  const key = publicSupabaseKey(
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+  );
   const { pathname, search } = request.nextUrl;
 
   if (!url || !key || !process.env.APP_OWNER_EMAIL?.trim()) {

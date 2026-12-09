@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ConfigurationError, parseEnv } from "@/lib/config/env-schema";
+import { ConfigurationError, parseEnv, publicSupabaseKey } from "@/lib/config/env-schema";
 
 const valid = {
   NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:54321",
@@ -44,5 +44,14 @@ describe("parseEnv", () => {
 
   it("rejects an unknown time zone", () => {
     expect(() => parseEnv({ ...valid, APP_TIMEZONE: "Mars/Olympus_Mons" })).toThrow(/APP_TIMEZONE/);
+  });
+});
+
+describe("publicSupabaseKey", () => {
+  it("prefers the publishable key and falls back to the integration's anon key", () => {
+    expect(publicSupabaseKey("sb_publishable_x", "anon_y")).toBe("sb_publishable_x");
+    expect(publicSupabaseKey(undefined, "anon_y")).toBe("anon_y");
+    expect(publicSupabaseKey("  ", "anon_y")).toBe("anon_y");
+    expect(publicSupabaseKey(undefined, undefined)).toBeUndefined();
   });
 });
