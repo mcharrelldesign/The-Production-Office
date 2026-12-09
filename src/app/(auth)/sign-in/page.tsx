@@ -4,6 +4,7 @@ import { AppTitle } from "@/components/shell/app-title";
 import { Button, Label, Skeleton } from "@/components/ui";
 import { signOut } from "@/lib/auth/actions";
 import { safeNextPath } from "@/lib/auth/rules";
+import { missingSignInSettings } from "@/lib/config/env-schema";
 import { SignInForm, SignInProblem } from "./sign-in-form";
 
 export const metadata: Metadata = { title: "Sign in" };
@@ -47,7 +48,31 @@ async function SignInPanel({ searchParams }: { searchParams: PageProps<"/sign-in
   }
 
   // Without configuration a code can't be sent, so don't offer a form that can only fail.
-  if (error === "config") return <SignInProblem error={error} />;
+  if (error === "config") {
+    const missing = missingSignInSettings({
+      NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+      APP_OWNER_EMAIL: process.env.APP_OWNER_EMAIL,
+    });
+    return (
+      <div className="flex flex-col gap-16">
+        <SignInProblem error={error} />
+        {missing.length > 0 && (
+          <div className="flex flex-col gap-8">
+            <Label>Not set on this deployment</Label>
+            <ul className="flex flex-col gap-4">
+              {missing.map((name) => (
+                <li key={name} className="font-mono text-meta text-ink">
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-24">

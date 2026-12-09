@@ -44,6 +44,17 @@ export function publicSupabaseKey(publishable: string | undefined, anon: string 
   return publishable?.trim() || anon?.trim() || undefined;
 }
 
+/** Names (never values) of the settings sign-in can't work without. */
+export function missingSignInSettings(raw: Record<string, string | undefined>): string[] {
+  const missing: string[] = [];
+  if (!raw.NEXT_PUBLIC_SUPABASE_URL?.trim()) missing.push("NEXT_PUBLIC_SUPABASE_URL");
+  if (!publicSupabaseKey(raw.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, raw.NEXT_PUBLIC_SUPABASE_ANON_KEY)) {
+    missing.push("NEXT_PUBLIC_SUPABASE_ANON_KEY (or …_PUBLISHABLE_KEY)");
+  }
+  if (!raw.APP_OWNER_EMAIL?.trim()) missing.push("APP_OWNER_EMAIL");
+  return missing;
+}
+
 /** Validate raw environment values. Error messages name variables, never values. */
 export function parseEnv(raw: Record<string, string | undefined>): AppEnv {
   const result = schema.safeParse(raw);

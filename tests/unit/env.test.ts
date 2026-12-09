@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ConfigurationError, parseEnv, publicSupabaseKey } from "@/lib/config/env-schema";
+import { ConfigurationError, missingSignInSettings, parseEnv, publicSupabaseKey } from "@/lib/config/env-schema";
 
 const valid = {
   NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:54321",
@@ -53,5 +53,19 @@ describe("publicSupabaseKey", () => {
     expect(publicSupabaseKey(undefined, "anon_y")).toBe("anon_y");
     expect(publicSupabaseKey("  ", "anon_y")).toBe("anon_y");
     expect(publicSupabaseKey(undefined, undefined)).toBeUndefined();
+  });
+});
+
+describe("missingSignInSettings", () => {
+  it("names what's missing, and never echoes a value", () => {
+    expect(
+      missingSignInSettings({
+        NEXT_PUBLIC_SUPABASE_URL: "https://x.supabase.co",
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: "secretish",
+      }),
+    ).toEqual(["APP_OWNER_EMAIL"]);
+    const all = missingSignInSettings({}).join(" ");
+    expect(all).toContain("NEXT_PUBLIC_SUPABASE_URL");
+    expect(all).not.toContain("secretish");
   });
 });
