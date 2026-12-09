@@ -2,6 +2,37 @@
 
 Newest first. What changed, what's real, what's next. No claims beyond what was verified.
 
+## 2026-12-09 · Slice 1 · Private sign-in, workspace, shell
+
+**Owner decisions:** OrbStack for local Docker; email-code sign-in. See ADR 0002.
+
+**Built**
+
+- Supabase local config: sign-ups closed, 6-digit codes with a 10-minute expiry, a code-only email template, unused services off.
+- Migration `0001_workspaces`: one workspace per owner, RLS (owner-only select/insert/update, no delete), time-zone validation, owner immutable. `is_workspace_owner()` for every later table.
+- `src/proxy.ts`: session refresh plus an owner gate that redirects with a safe `?next=`. `requireOwner()` data access layer; the workspace is created on first sign-in.
+- Sign-in: email → code → Office, with resend and change-email. Non-owner addresses get an identical response and no email. Plain-language errors. Fails closed with a setup message when unconfigured.
+- Authenticated shell: navigation lists only working sections (The Office), skip link, account panel with sign-out (streamed in behind Suspense).
+- The Office: honest empty state plus real workspace details.
+- `npm run setup:local` (start the stack, write `.env.local`, create the owner).
+
+**Verified**
+
+- Lint, types, 75 unit/component tests, production build (`/office` and `/sign-in` partially prerendered).
+- In the browser, unconfigured: every route lands on sign-in with the setup message.
+
+- Local stack on OrbStack: migration applies cleanly; `npm run test:db` passes 14/14 RLS assertions.
+- `npm run test:e2e` passes 8/8 (desktop and mobile): redirect with `next`, non-owner gets the same response and no email, wrong code refused, sign-in, reload persistence, sign-in bounce, sign-out, off-site `next` ignored, axe WCAG 2.1 AA clean.
+- `src/lib/db/types.ts` regenerated from the database.
+- Unconfigured (no Supabase keys or no `APP_OWNER_EMAIL`): every route shows the setup message, and no form is offered.
+
+**Notes**
+
+- E2E runs against a production build on port 3100 because Next 16 allows one dev server per project.
+- Seeding is off until a slice has seed data.
+
+**Next.** Slice 2: the Advance (ideas, tags, projects).
+
 ## 2026-12-08 · Slice 0 · Foundations and visual system
 
 **Built**

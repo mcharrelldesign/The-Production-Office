@@ -6,22 +6,28 @@ _Human-led. Artificially staffed. Questionably supervised._
 
 ## Status
 
-**Slice 0 of Milestone One: foundations and visual system.** There is no authentication, database or AI yet. See `Docs/implementation-log.md` for exactly what works.
+**Milestone One, Slice 1: private sign-in and the workspace.** You can sign in as the single owner with an emailed code and reach The Office, which has no content yet. Ideas, the Rider and generation come in later slices. `Docs/implementation-log.md` says exactly what works.
 
 ## Requirements
 
 - Node.js ≥ 24.15 and npm 11
-- Supabase CLI and Docker from Slice 1 onward (local database)
+- A Docker runtime for the local database. [OrbStack](https://orbstack.dev) is recommended: `brew install --cask orbstack`, then open it once.
 
-## Getting started
+## Setup (local)
 
 ```bash
 npm install
-cp .env.example .env.local
+npm run setup:local -- you@example.com   # starts Supabase, writes .env.local, creates the owner account
 npm run dev
 ```
 
-Open http://localhost:3000/system for the visual system and http://localhost:3000/system/shell for the shell layout.
+Open http://localhost:3000 and enter the owner email. Locally, the code doesn't go to a real inbox: find it at **http://127.0.0.1:54324**.
+
+Internal references (development only): http://localhost:3000/system and http://localhost:3000/system/shell.
+
+### Hosted Supabase (later, for deployment)
+
+Disable sign-ups (Auth → Providers → Email: off for new users), create the owner user, configure custom SMTP, and paste `supabase/templates/sign-in-code.html` into the Magic Link email template. Then apply migrations with `supabase db push`. Full deployment notes arrive with the deployment slice.
 
 ## Scripts
 
@@ -34,6 +40,11 @@ Open http://localhost:3000/system for the visual system and http://localhost:300
 | `npm test`                | unit, component, contrast and design-discipline tests |
 | `npm run check`           | all of the above plus a build                         |
 | `npm run format`          | Prettier                                              |
+| `npm run setup:local`     | start Supabase, write `.env.local` keys, create owner |
+| `npm run db:reset`        | rebuild the local database from migrations            |
+| `npm run db:types`        | regenerate `src/lib/db/types.ts` from the database    |
+| `npm run test:db`         | pgTAP row-level-security tests (needs local Supabase) |
+| `npm run test:e2e`        | Playwright, desktop and mobile (needs local Supabase) |
 
 ## Where things live
 
@@ -44,6 +55,9 @@ Open http://localhost:3000/system for the visual system and http://localhost:300
 | `src/components/ui/`           | primitives                                                          |
 | `src/components/shell/`        | app title, shell, navigation                                        |
 | `src/lib/domain/vocabulary.ts` | series, output types, concept states                                |
+| `src/proxy.ts`                 | session refresh and the owner gate at the edge                      |
+| `src/lib/auth/`                | owner rules, `requireOwner()`, sign-out                             |
+| `supabase/migrations/`         | schema and RLS                                                      |
 | `Docs/architecture.md`         | data model and value chain                                          |
 | `Docs/design-tokens.md`        | token rationale, accessibility adjustments, reference discrepancies |
 | `Docs/decisions/`              | architecture decision records                                       |

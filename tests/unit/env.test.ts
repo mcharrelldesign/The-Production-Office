@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest";
+import { ConfigurationError, parseEnv } from "@/lib/config/env-schema";
+
+const valid = {
+  NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:54321",
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_test",
+  NEXT_PUBLIC_SITE_URL: "http://localhost:3000",
+  APP_OWNER_EMAIL: "owner@example.test",
+  APP_TIMEZONE: "America/New_York",
+};
+
+describe("parseEnv", () => {
+  it("accepts a complete configuration", () => {
+    expect(parseEnv(valid).APP_OWNER_EMAIL).toBe("owner@example.test");
+  });
+
+  it("applies defaults for optional values left empty", () => {
+    const env = parseEnv({ ...valid, NEXT_PUBLIC_SITE_URL: "", APP_TIMEZONE: undefined });
+    expect(env.NEXT_PUBLIC_SITE_URL).toBe("http://localhost:3000");
+    expect(env.APP_TIMEZONE).toBe("America/New_York");
+  });
+
+  it("names every missing variable at once, and treats blank as missing", () => {
+    try {
+      parseEnv({ ...valid, APP_OWNER_EMAIL: "  ", NEXT_PUBLIC_SUPABASE_URL: undefined });
+      expect.unreachable();
+    } catch (error) {
+      expect(error).toBeInstanceOf(ConfigurationError);
+      const message = (error as Error).message;
+      expect(message).toContain("APP_OWNER_EMAIL is not set");
+      expect(message).toContain("NEXT_PUBLIC_SUPABASE_URL is not set");
+    }
+  });
+
+  it("never echoes a secret value in its error", () => {
+    try {
+      parseEnv({ ...valid, NEXT_PUBLIC_SUPABASE_URL: "not a url sb_secret_ABC123" });
+      expect.unreachable();
+    } catch (error) {
+      expect((error as Error).message).toContain("NEXT_PUBLIC_SUPABASE_URL");
+      expect((error as Error).message).not.toContain("sb_secret_ABC123");
+    }
+  });
+
+  it("rejects an unknown time zone", () => {
+    expect(() => parseEnv({ ...valid, APP_TIMEZONE: "Mars/Olympus_Mons" })).toThrow(/APP_TIMEZONE/);
+  });
+});

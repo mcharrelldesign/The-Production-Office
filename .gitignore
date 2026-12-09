@@ -29,3 +29,6 @@ supabase/.branches/
 # misc
 *.pem
 npm-debug.log*
+
+# playwright
+/blob-report/

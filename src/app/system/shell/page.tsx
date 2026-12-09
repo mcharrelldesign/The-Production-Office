@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ConceptCard } from "@/components/concepts/concept-card";
 import { AppShell } from "@/components/shell/app-shell";
+import { OFFICE_NAV } from "@/lib/navigation";
 import { Button, Kbd, Label, Meta, Notice, Status } from "@/components/ui";
 import { SPECIMEN_CONCEPTS } from "../_fixtures";
 
@@ -14,9 +15,10 @@ export const metadata: Metadata = { title: "Shell preview" };
 export default function ShellPreviewPage() {
   return (
     <AppShell
+      items={OFFICE_NAV}
       currentHref="/whiteboard"
       preview
-      footer={
+      account={
         <div className="flex flex-col gap-8">
           <Status tone="neutral" variant="inline">
             Mock generation
