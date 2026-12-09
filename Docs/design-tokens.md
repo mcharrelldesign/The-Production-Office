@@ -66,16 +66,16 @@ The fallbacks are open-licensed and self-hosted by `next/font`. Licensed fonts a
 
 **Desk scale.** The site scale (§4) is for a marketing page. A working tool needs denser type, derived from it:
 
-| Token                | Size / line                | Site equivalent                 |
-| -------------------- | -------------------------- | ------------------------------- |
-| `text-display-sm/lg` | 20 / 40 px, 1.1, −2%, caps | section heading 48 (title only) |
-| `text-page`          | 32/36, −2%                 | page heading 60/60              |
-| `text-title`         | 20/26, −1%, Medium         | subhead 32/35.2                 |
-| `text-reading`       | 17.6/26.4                  | body (unchanged)                |
-| `text-body`          | 15/22                      | (new)                           |
-| `text-control`       | 14/20, Medium              | (new)                           |
-| `text-meta`          | 12/16 mono, +4%            | (new)                           |
-| `text-label`         | 11/16 mono caps, +12%      | label                           |
+| Token                   | Size / line                                               | Site equivalent                                                                                                                            |
+| ----------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `text-display-sm/md/lg` | 20 / 32 / 40 px, 0.95, 0, caps, stacked one word per line | section heading 48 (title only). Face: Archivo at `wdth` 125, `wght` 900, standing in for Druk Text Wide Heavy until it's licensed for web |
+| `text-page`             | 32/36, −2%                                                | page heading 60/60                                                                                                                         |
+| `text-title`            | 20/26, −1%, Medium                                        | subhead 32/35.2                                                                                                                            |
+| `text-reading`          | 17.6/26.4                                                 | body (unchanged)                                                                                                                           |
+| `text-body`             | 15/22                                                     | (new)                                                                                                                                      |
+| `text-control`          | 14/20, Medium                                             | (new)                                                                                                                                      |
+| `text-meta`             | 12/16 mono, +4%                                           | (new)                                                                                                                                      |
+| `text-label`            | 11/16 mono caps, +12%                                     | label                                                                                                                                      |
 
 Type sizes are in rem so they respect browser text-size settings.
 

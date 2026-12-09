@@ -6,7 +6,7 @@ _Human-led. Artificially staffed. Questionably supervised._
 
 ## Status
 
-**Milestone One, Slice 1: private sign-in and the workspace.** You can sign in as the single owner with an emailed code and reach The Office, which has no content yet. Ideas, the Rider and generation come in later slices. `Docs/implementation-log.md` says exactly what works.
+**Milestone One, Slice 1b: sign-in and a shared office.** The owner signs in with an emailed code and invites people from The Crew; invited people sign in the same way and can edit everything. The Office has no content yet. Ideas, the Rider and generation come in later slices. `Docs/implementation-log.md` says exactly what works.
 
 ## Requirements
 
@@ -25,9 +25,9 @@ Open http://localhost:3000 and enter the owner email. Locally, the code doesn't 
 
 Internal references (development only): http://localhost:3000/system and http://localhost:3000/system/shell.
 
-### Hosted Supabase (later, for deployment)
+### Putting it online
 
-Disable sign-ups (Auth → Providers → Email: off for new users), create the owner user, configure custom SMTP, and paste `supabase/templates/sign-in-code.html` into the Magic Link email template. Then apply migrations with `supabase db push`. Full deployment notes arrive with the deployment slice.
+See `Docs/deployment.md` (Supabase + Resend + Vercel, step by step).
 
 ## Scripts
 
@@ -56,7 +56,7 @@ Disable sign-ups (Auth → Providers → Email: off for new users), create the o
 | `src/components/shell/`        | app title, shell, navigation                                        |
 | `src/lib/domain/vocabulary.ts` | series, output types, concept states                                |
 | `src/proxy.ts`                 | session refresh and the owner gate at the edge                      |
-| `src/lib/auth/`                | owner rules, `requireOwner()`, sign-out                             |
+| `src/lib/auth/`                | sign-in rules, `requireMember()` / `requireOwner()`, sign-out       |
 | `supabase/migrations/`         | schema and RLS                                                      |
 | `Docs/architecture.md`         | data model and value chain                                          |
 | `Docs/design-tokens.md`        | token rationale, accessibility adjustments, reference discrepancies |

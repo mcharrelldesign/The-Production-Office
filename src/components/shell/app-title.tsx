@@ -1,20 +1,22 @@
 import { cn } from "@/lib/cn";
 
 /**
- * The application's title: the ONE place the display face (Druk Text Wide Heavy slot)
- * appears (design system §11). This is a typographic stand-in until approved title
- * artwork exists; when it does, swap the contents for the outlined SVG.
+ * The application's title, stacked one word per line like the SO MUCH! STUDIOS lockup.
+ * The ONE place the display face (Druk Text Wide Heavy slot) appears (design system §11).
+ * Until Druk Text Wide is licensed for web, the face is Archivo at its widest and heaviest
+ * (src/styles/fonts.ts). When approved title artwork exists, swap this for the outlined SVG.
  */
 export function AppTitle({ size = "sm", className }: { size?: "sm" | "lg"; className?: string }) {
   return (
     <span
       className={cn(
-        "block font-title uppercase text-ink",
-        size === "sm" ? "text-display-sm" : "text-display-lg",
+        "flex flex-col font-title uppercase text-ink",
+        size === "sm" ? "text-display-sm" : "text-display-md tablet:text-display-lg",
         className,
       )}
     >
-      The Production{" "}
+      <span>The</span>
+      <span>Production</span>
       <span className="whitespace-nowrap">
         Office<sup className="align-super text-[0.4em]">™</sup>
       </span>

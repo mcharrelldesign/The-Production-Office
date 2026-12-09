@@ -26,7 +26,7 @@ test("a non-owner address gets the same response, and no email", async ({ page }
   const before = await inboxIds(stranger);
   await page.goto("/sign-in");
   await requestCode(page, stranger);
-  await expect(page.getByRole("status")).toContainText("If that address belongs to this office");
+  await expect(page.getByRole("status")).toContainText("If that address can sign in");
   await page.waitForTimeout(1500);
   expect((await inboxIds(stranger)).size).toBe(before.size);
 });

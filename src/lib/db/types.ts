@@ -3,6 +3,84 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      workspace_invitations: {
+        Row: {
+          accepted_at: string | null;
+          accepted_by: string | null;
+          created_at: string;
+          email: string;
+          id: string;
+          invited_by: string | null;
+          role: string;
+          workspace_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          accepted_at?: string | null;
+          accepted_by?: string | null;
+          created_at?: string;
+          email: string;
+          id?: string;
+          invited_by?: string | null;
+          role?: string;
+          workspace_id: string;
+        };
+        Update: {
+          accepted_at?: string | null;
+          accepted_by?: string | null;
+          created_at?: string;
+          email?: string;
+          id?: string;
+          invited_by?: string | null;
+          role?: string;
+          workspace_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "workspace_invitations_workspace_id_fkey";
+            columns: ["workspace_id"];
+            isOneToOne: false;
+            referencedRelation: "workspaces";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      workspace_members: {
+        Row: {
+          added_by: string | null;
+          created_at: string;
+          email: string;
+          role: string;
+          user_id: string;
+          workspace_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          added_by?: string | null;
+          created_at?: string;
+          email: string;
+          role: string;
+          user_id: string;
+          workspace_id: string;
+        };
+        Update: {
+          added_by?: string | null;
+          created_at?: string;
+          email?: string;
+          role?: string;
+          user_id?: string;
+          workspace_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "workspace_members_workspace_id_fkey";
+            columns: ["workspace_id"];
+            isOneToOne: false;
+            referencedRelation: "workspaces";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       workspaces: {
         Row: {
           created_at: string;
@@ -39,6 +117,10 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      accept_invitations: { Args: Record<PropertyKey, never>; Returns: number };
+      has_any_membership: { Args: Record<PropertyKey, never>; Returns: boolean };
+      hook_before_user_created: { Args: { event: Json }; Returns: Json };
+      is_workspace_member: { Args: { target_workspace: string }; Returns: boolean };
       is_workspace_owner: { Args: { target_workspace: string }; Returns: boolean };
     };
     Enums: {

@@ -73,11 +73,14 @@
 
   /* App title only (Druk slot). Used by <AppTitle> and nothing else. */
   --text-display-sm: 1.25rem;
-  --text-display-sm--line-height: 1.1;
-  --text-display-sm--letter-spacing: -0.02em;
+  --text-display-sm--line-height: 0.95;
+  --text-display-sm--letter-spacing: 0;
+  --text-display-md: 2rem;
+  --text-display-md--line-height: 0.95;
+  --text-display-md--letter-spacing: 0;
   --text-display-lg: 2.5rem;
-  --text-display-lg--line-height: 1.1;
-  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg--line-height: 0.95;
+  --text-display-lg--letter-spacing: 0;
 
   /* Desk scale: a denser derivation of the site scale (§4) for a working tool */
   --text-page: 2rem; /* page heading (site: 60/60) */
@@ -160,6 +163,7 @@
 @theme inline {
   --font-*: initial;
   --font-title: var(--font-face-title); /* Druk Text Wide Heavy slot: the app title, once */
+  --font-title--font-variation-settings: "wdth" 125, "wght" 900; /* Archivo stand-in: widest, heaviest */
   --font-sans: var(--font-face-sans); /* Vulf Sans slot */
   --font-mono: var(--font-face-mono); /* Vulf Mono slot */
 }

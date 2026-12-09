@@ -47,9 +47,14 @@ describe("migrations", () => {
 describe("auth configuration", () => {
   const setting = (key: string) => config.match(new RegExp(`"${key}":\\s*([^,\\n]+)`))?.[1]?.trim();
 
-  it("keeps sign-ups closed: the owner account is created deliberately", () => {
-    expect(setting("enable_signup")).toBe("false");
+  it("only allows sign-ups behind the invitation guard", () => {
     expect(setting("enable_anonymous_sign_ins")).toBe("false");
+    if (setting("enable_signup") === "true") {
+      const hook = config.match(/"before_user_created":\s*\{[^}]*\}/)?.[0] ?? "";
+      expect(hook, "sign-ups need the before_user_created hook").toMatch(/"enabled":\s*true/);
+      expect(hook).toContain("pg-functions://postgres/public/hook_before_user_created");
+      expect(allSql).toMatch(/create function public\.hook_before_user_created/);
+    }
   });
 
   it("issues short-lived 6-digit email codes with a code-only template", () => {

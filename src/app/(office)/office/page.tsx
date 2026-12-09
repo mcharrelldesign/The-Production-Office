@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/shell/page-header";
 import { EmptyState, Label, Meta, Skeleton } from "@/components/ui";
-import { requireOwner } from "@/lib/auth/owner";
+import { requireMember } from "@/lib/auth/access";
 
 export const metadata: Metadata = { title: "The Office" };
 
@@ -18,7 +18,7 @@ export default function OfficePage() {
 }
 
 async function Overview() {
-  const { owner } = await requireOwner();
+  const { member } = await requireMember();
   return (
     <div className="flex flex-col gap-40">
       <EmptyState label="Nothing to review yet" title="The Office fills up once there's work">
@@ -29,18 +29,19 @@ async function Overview() {
       <dl className="grid gap-24 tablet:grid-cols-3">
         <div className="flex flex-col gap-4">
           <Label as="dt">Workspace</Label>
-          <dd className="text-body text-ink">{owner.workspace.name}</dd>
+          <dd className="text-body text-ink">{member.workspace.name}</dd>
         </div>
         <div className="flex flex-col gap-4">
           <Label as="dt">Time zone</Label>
           <dd>
-            <Meta className="text-ink-body">{owner.workspace.timezone}</Meta>
+            <Meta className="text-ink-body">{member.workspace.timezone}</Meta>
           </dd>
         </div>
         <div className="flex flex-col gap-4">
           <Label as="dt">Signed in as</Label>
-          <dd>
-            <Meta className="text-ink-body">{owner.email}</Meta>
+          <dd className="flex flex-col gap-4">
+            <Meta className="text-ink-body">{member.email}</Meta>
+            <Meta>{member.role === "owner" ? "Owner" : "Editor"}</Meta>
           </dd>
         </div>
       </dl>

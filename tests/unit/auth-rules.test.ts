@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   describeAuthError,
   HOME_PATH,
+  isInvitationRefusal,
   isOwnerEmail,
   isPublicPath,
   normalizeCode,
@@ -80,7 +81,7 @@ describe("describeAuthError", () => {
       { code: "otp_expired", expect: /wrong or has expired/ },
       { code: "over_email_send_rate_limit", expect: /Too many attempts/ },
       { status: 429, expect: /Too many attempts/ },
-      { code: "signup_disabled", expect: /hasn't been set up/ },
+      { code: "signup_disabled", expect: /Ask the owner for an invitation/ },
       { name: "AuthRetryableFetchError", expect: /Can't reach/ },
       { code: "something_new", expect: /isn't available right now/ },
     ];
@@ -92,10 +93,18 @@ describe("describeAuthError", () => {
   });
 });
 
+describe("isInvitationRefusal", () => {
+  it("recognises the database's sign-up guard, and nothing else", () => {
+    expect(isInvitationRefusal({ status: 403, message: "Sign-ups are by invitation only." })).toBe(true);
+    expect(isInvitationRefusal({ status: 403, message: "Forbidden" })).toBe(false);
+    expect(isInvitationRefusal({ status: 500, message: "Sign-ups are by invitation only." })).toBe(false);
+  });
+});
+
 describe("navigation", () => {
   it("exposes only working destinations", () => {
     expect(READY_NAV.every((item) => item.ready)).toBe(true);
-    expect(READY_NAV.map((i) => i.href)).toContain("/office");
+    expect(READY_NAV.map((i) => i.href)).toEqual(expect.arrayContaining(["/office", "/crew"]));
     expect(OFFICE_NAV.length).toBeGreaterThanOrEqual(READY_NAV.length);
   });
 

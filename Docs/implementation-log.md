@@ -2,6 +2,27 @@
 
 Newest first. What changed, what's real, what's next. No claims beyond what was verified.
 
+## 2026-12-09 · Slice 1b · Shared office by invitation, stacked title
+
+**Owner decisions:** invited people share the owner's workspace and can edit everything; host on Vercel + Supabase + Resend (ADR 0003). The title is stacked one word per line in a wide heavy face.
+
+**Built**
+
+- Migration `0002_members_and_invitations`: `workspace_members` (owner | editor), `workspace_invitations`, `is_workspace_member()`, `accept_invitations()`, and the Supabase Auth `before_user_created` guard that refuses uninvited sign-ups. Editors can read the workspace but can't change settings, invite, remove or create workspaces.
+- `requireMember()` / `requireOwner()` replace the single-owner check. The proxy only checks for a session. Non-members see a "this account isn't part of this office" notice with Sign out.
+- Sign-in: every address gets the same response; the guard's refusal looks like success.
+- **The Crew** (Members): the owner invites, withdraws invitations and removes editors; editors see the list read-only. It warns that members see everything, including imported documents.
+- App title: stacked THE / PRODUCTION / OFFICE™ in Archivo at `wdth` 125 / `wght` 900, standing in for Druk Text Wide Heavy (the Trial files can't ship). 32px on phones, 40px from tablet up.
+- The Supabase server client calls `io()` before reading the session, which fixes a Cache Components "Date.now() while prerendering" warning in dev.
+- `Docs/deployment.md`: step-by-step hosting.
+
+**Verified**
+
+- 76 unit tests; 38/38 pgTAP assertions (14 workspaces + 24 membership: guard, invite, join, editor limits, removal, re-invite); 10/10 Playwright on desktop and mobile, including invite → join as editor → removed → locked out, with axe on The Crew for owner and editor; production build.
+- Against local Supabase: the guard refuses an uninvited address with 403, and admin-created accounts still work. The Crew renders for the owner with no Next issues, and the title fits a 375px phone.
+
+**Not done.** Nothing is hosted yet. Deployment needs Megan's Supabase, Resend and Vercel accounts, and a domain for Resend (see `Docs/deployment.md`).
+
 ## 2026-12-09 · Slice 1 · Private sign-in, workspace, shell
 
 **Owner decisions:** OrbStack for local Docker; email-code sign-in. See ADR 0002.

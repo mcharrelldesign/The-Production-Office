@@ -17,6 +17,7 @@ export const OFFICE_NAV = [
     ready: false,
   },
   { href: "/rider", label: "The Rider", descriptor: "Brand knowledge", short: "Rider", key: "r", ready: false },
+  { href: "/crew", label: "The Crew", descriptor: "Members", short: "Crew", key: "c", ready: true },
 ] as const;
 
 export type OfficeNavItem = (typeof OFFICE_NAV)[number];

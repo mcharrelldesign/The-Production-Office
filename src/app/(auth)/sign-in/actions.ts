@@ -2,17 +2,18 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { ensureWorkspace } from "@/lib/auth/owner";
-import { describeAuthError, isOwnerEmail, normalizeCode, normalizeEmail, safeNextPath } from "@/lib/auth/rules";
-import { env } from "@/lib/config/env";
+import { completeSignIn } from "@/lib/auth/access";
+import { describeAuthError, isInvitationRefusal, normalizeCode, normalizeEmail, safeNextPath } from "@/lib/auth/rules";
 import { createServerSupabase } from "@/lib/supabase/server";
 import type { SignInState } from "./state";
 
 /**
  * Email-code sign-in, one action with three intents: request, verify, restart.
  *
- * Non-owner addresses get exactly the same response as the owner ("a code is on its way"),
- * but no email is sent, so the form never confirms which address owns the office.
+ * Every address gets the same response ("if that address can sign in, a code is on its way").
+ * New accounts are only created for invited addresses (the database's sign-up guard refuses
+ * the rest), and that refusal is shown exactly like success, so the form never reveals
+ * who has been invited.
  * Previous state arrives from the browser, so nothing in it is trusted without re-checking.
  */
 export async function signInAction(previous: SignInState, formData: FormData): Promise<SignInState> {
@@ -29,10 +30,10 @@ export async function signInAction(previous: SignInState, formData: FormData): P
     }
     const email = parsed.data;
 
-    if (isOwnerEmail(email, env().APP_OWNER_EMAIL)) {
-      const supabase = await createServerSupabase();
-      const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
-      if (error) return { step: intent === "resend" ? "code" : "email", email, next, error: describeAuthError(error) };
+    const supabase = await createServerSupabase();
+    const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+    if (error && !isInvitationRefusal(error)) {
+      return { step: intent === "resend" ? "code" : "email", email, next, error: describeAuthError(error) };
     }
     return {
       step: "code",
@@ -48,7 +49,7 @@ export async function signInAction(previous: SignInState, formData: FormData): P
     if (!token) return { step: "code", email, next, error: "Enter the 6-digit code from the email." };
 
     const wrongCode = { step: "code" as const, email, next, error: describeAuthError({ code: "otp_expired" }) };
-    if (!z.email().safeParse(email).success || !isOwnerEmail(email, env().APP_OWNER_EMAIL)) return wrongCode;
+    if (!z.email().safeParse(email).success) return wrongCode;
 
     const supabase = await createServerSupabase();
     const { data, error } = await supabase.auth.verifyOtp({ email, token, type: "email" });
@@ -56,7 +57,7 @@ export async function signInAction(previous: SignInState, formData: FormData): P
     if (!data.user) return wrongCode;
 
     try {
-      await ensureWorkspace(supabase, data.user.id);
+      await completeSignIn(supabase, data.user.id, email);
     } catch {
       return { step: "code", email, next, error: "Signed in, but the workspace couldn't be set up. Try again." };
     }

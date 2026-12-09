@@ -1,4 +1,4 @@
-import { Archivo_Black, Chivo, Chivo_Mono } from "next/font/google";
+import { Archivo, Chivo, Chivo_Mono } from "next/font/google";
 
 /**
  * THE ONLY PLACE TYPEFACES ARE CONFIGURED.
@@ -18,8 +18,11 @@ import { Archivo_Black, Chivo, Chivo_Mono } from "next/font/google";
  * call below with next/font/local. Keep each `variable` name the same. Nothing else changes.
  */
 
-const title = Archivo_Black({
-  weight: "400",
+// Archivo's variable width axis, set fully expanded and at its heaviest weight in tokens.css
+// (--font-title--font-variation-settings), stands in for Druk Text Wide Heavy.
+const title = Archivo({
+  weight: "variable",
+  axes: ["wdth"],
   subsets: ["latin"],
   variable: "--font-face-title",
   fallback: ["Chivo", "system-ui", "sans-serif"],

@@ -1,12 +1,12 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { isOwnerEmail, isPublicPath, HOME_PATH } from "@/lib/auth/rules";
+import { isPublicPath, HOME_PATH } from "@/lib/auth/rules";
 
 /**
  * Runs before every page request:
  *  1. refreshes the Supabase session cookie, so Server Components see a valid token;
- *  2. optimistically keeps everyone but the owner out of protected routes.
- * Pages still re-check with requireOwner(). This is the first gate, not the only one.
+ *  2. optimistically sends anyone without a session to sign-in.
+ * Membership is checked next to the data by requireMember(), and again by RLS.
  */
 export async function proxy(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -36,17 +36,19 @@ export async function proxy(request: NextRequest) {
 
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
-  const isOwner =
-    Boolean(claims?.sub) && isOwnerEmail(claims?.email as string | undefined, process.env.APP_OWNER_EMAIL);
+  const signedIn = Boolean(claims?.sub);
 
-  if (pathname === "/sign-in" && isOwner) return redirectTo(request, HOME_PATH, response);
+  // Signed-in people skip the form, unless they were sent here with a problem to read
+  // (e.g. ?error=no-access), which would otherwise loop.
+  if (pathname === "/sign-in") {
+    return signedIn && !request.nextUrl.searchParams.has("error") ? redirectTo(request, HOME_PATH, response) : response;
+  }
   if (isPublicPath(pathname)) return response;
 
-  if (!claims?.sub) {
+  if (!signedIn) {
     const next = encodeURIComponent(pathname + search);
     return redirectTo(request, `/sign-in?next=${next}`, response);
   }
-  if (!isOwner) return redirectTo(request, "/sign-in?error=not-owner", response);
 
   return response;
 }

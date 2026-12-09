@@ -34,7 +34,7 @@ export function SignInForm({ next }: { next: string }) {
   return (
     <div className="flex flex-col gap-24">
       <p className="text-body text-ink-body" role="status">
-        {state.notice ?? "If that address belongs to this office, a 6-digit code is on its way."}{" "}
+        {state.notice ?? "If that address can sign in, a 6-digit code is on its way."}{" "}
         <span className="text-ink">{state.email}</span>
       </p>
       <form action={action} className="flex flex-col gap-24" noValidate>
@@ -71,9 +71,9 @@ export function SignInForm({ next }: { next: string }) {
 
 export function SignInProblem({ error }: { error: string }) {
   const messages: Record<string, { title: string; body: string }> = {
-    "not-owner": {
-      title: "This account can't use this office",
-      body: "The Production Office has a single owner. Sign out, then sign in with the owner's address.",
+    "no-access": {
+      title: "This account isn't part of this office",
+      body: "Ask the owner to invite this address, or sign out and use the address you were invited with.",
     },
     config: {
       title: "Sign-in isn't configured",

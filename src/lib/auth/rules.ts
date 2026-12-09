@@ -7,13 +7,13 @@ export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
 }
 
-/** Single-owner gate. Compared case-insensitively; an unset owner matches no one. */
+/** Is this the workspace owner (APP_OWNER_EMAIL)? Case-insensitive; an unset owner matches no one. */
 export function isOwnerEmail(email: string | null | undefined, ownerEmail: string | null | undefined): boolean {
   if (!email || !ownerEmail) return false;
   return normalizeEmail(email) === normalizeEmail(ownerEmail);
 }
 
-/** Routes that never require a session. Everything else is the owner's. */
+/** Routes that never require a session. Everything else needs a member of the workspace. */
 export function isPublicPath(pathname: string): boolean {
   return pathname === "/sign-in" || pathname === "/system" || pathname.startsWith("/system/");
 }
@@ -40,6 +40,14 @@ export function normalizeCode(input: string): string | null {
 type AuthErrorLike = { code?: string | null; status?: number | null; name?: string | null; message?: string | null };
 
 /**
+ * The database's sign-up guard refused an address with no invitation. The sign-in form
+ * treats this exactly like success, so it never reveals who has been invited.
+ */
+export function isInvitationRefusal(error: AuthErrorLike): boolean {
+  return error.status === 403 && /invitation only/i.test(error.message ?? "");
+}
+
+/**
  * Plain-language messages for Supabase Auth failures. Raw provider messages never reach the UI.
  */
 export function describeAuthError(error: AuthErrorLike): string {
@@ -51,7 +59,7 @@ export function describeAuthError(error: AuthErrorLike): string {
     return "Too many attempts. Wait a minute, then try again.";
   }
   if (code === "signup_disabled" || code === "otp_disabled" || code === "user_not_found") {
-    return "The owner account hasn't been set up yet. Run npm run setup:local (or create the user in Supabase).";
+    return "This address can't sign in yet. Ask the owner for an invitation.";
   }
   if (error.name === "AuthRetryableFetchError" || error.status === 0) {
     return "Can't reach the sign-in service. Check the connection, or that Supabase is running.";

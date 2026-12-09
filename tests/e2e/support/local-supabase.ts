@@ -7,7 +7,12 @@ let status: Status | undefined;
 
 /** Local stack details from the Supabase CLI. Keys stay in memory. */
 export function localSupabase() {
-  status ??= JSON.parse(execFileSync("npx", ["supabase", "status", "-o", "json"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })) as Status;
+  status ??= JSON.parse(
+    execFileSync("npx", ["supabase", "status", "-o", "json"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }),
+  ) as Status;
   const apiUrl = status.API_URL;
   const serviceKey = status.SECRET_KEY ?? status.SERVICE_ROLE_KEY;
   const mailUrl = status.INBUCKET_URL ?? status.MAILPIT_URL ?? "http://127.0.0.1:54324";

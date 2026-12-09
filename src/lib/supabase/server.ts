@@ -1,5 +1,6 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { env } from "@/lib/config/env";
 import type { Database } from "@/lib/db/types";
@@ -10,6 +11,9 @@ import type { Database } from "@/lib/db/types";
  */
 export async function createServerSupabase() {
   const cookieStore = await cookies();
+  // Supabase checks token expiry against the clock. Tell Next an IO operation follows, so
+  // that clock read happens per request, never during prerendering or prefetch.
+  await io();
   const { NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY } = env();
   return createServerClient<Database>(NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, {
     cookies: {

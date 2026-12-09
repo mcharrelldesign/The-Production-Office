@@ -35,7 +35,9 @@ say("Starting local Supabase (first run downloads images, which takes a few minu
 const start = spawnSync("npx", ["supabase", "start"], { stdio: ["ignore", "ignore", "inherit"] });
 if (start.status !== 0) fail("supabase start failed. See the output above.");
 
-const status = JSON.parse(execFileSync("npx", ["supabase", "status", "-o", "json"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
+const status = JSON.parse(
+  execFileSync("npx", ["supabase", "status", "-o", "json"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }),
+);
 const pick = (...keys) => keys.map((k) => status[k]).find(Boolean);
 const apiUrl = pick("API_URL");
 const publishableKey = pick("PUBLISHABLE_KEY", "ANON_KEY");

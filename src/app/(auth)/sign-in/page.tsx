@@ -14,7 +14,7 @@ export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
       <AppTitle size="lg" />
       <div className="flex w-full max-w-dialog flex-col gap-24">
         <div className="flex flex-col gap-8">
-          <Label>Private · owner only</Label>
+          <Label>Private · by invitation</Label>
           <h1 className="text-page">Sign in</h1>
         </div>
         <Suspense fallback={<Skeleton className="h-96 w-full" />}>
@@ -33,7 +33,7 @@ async function SignInPanel({ searchParams }: { searchParams: PageProps<"/sign-in
   const error = typeof params.error === "string" ? params.error : undefined;
   const next = safeNextPath(typeof params.next === "string" ? params.next : undefined);
 
-  if (error === "not-owner") {
+  if (error === "no-access") {
     return (
       <div className="flex flex-col gap-24">
         <SignInProblem error={error} />

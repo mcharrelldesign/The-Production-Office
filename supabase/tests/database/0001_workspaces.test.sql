@@ -50,9 +50,9 @@ select throws_ok(
 
 select throws_ok(
   $$ insert into public.workspaces (owner_id) values ('11111111-1111-1111-1111-111111111111') $$,
-  '23505',
+  '42501',
   null,
-  'one workspace per owner'
+  'one workspace per owner (anyone already in a workspace cannot create another)'
 );
 
 select throws_ok(

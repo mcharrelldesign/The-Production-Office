@@ -203,8 +203,10 @@
     // Requires enable_refresh_token_rotation = true.
     "refresh_token_reuse_interval": 10,
     // Allow/disallow new user signups to your project. Existing users can still sign in.
-    // The Production Office is single-owner: the owner account is created by `npm run owner:create`.
-    "enable_signup": false,
+    // On, but guarded: auth.hook.before_user_created refuses every address without a pending
+    // invitation (supabase/migrations/…_members_and_invitations.sql). The owner account is
+    // created deliberately by `npm run setup:local` (or the dashboard when hosted).
+    "enable_signup": true,
     // Allow/disallow anonymous sign-ins to your project.
     "enable_anonymous_sign_ins": false,
     // Allow/disallow testing manual linking of accounts
@@ -336,12 +338,14 @@
     //   "inactivity_timeout": "8h"
     // },
 
-    // This hook runs before a new user is created and allows developers to reject the request based on the incoming user object.
+    // Invitation-only sign-ups: refuses any new account without a pending invitation.
+    "hook": {
+      "before_user_created": {
+        "enabled": true,
+        "uri": "pg-functions://postgres/public/hook_before_user_created",
+      },
+    },
     // "hook": {
-    //   "before_user_created": {
-    //     "enabled": true,
-    //     "uri": "pg-functions://postgres/auth/before-user-created-hook"
-    //   },
     //   // This hook runs before a token is issued and allows you to add additional claims based on the authentication method used.
     //   "custom_access_token": {
     //     "enabled": true,

@@ -1,12 +1,12 @@
 import { Button, Meta } from "@/components/ui";
 import { signOut } from "@/lib/auth/actions";
-import { requireOwner } from "@/lib/auth/owner";
+import { requireMember } from "@/lib/auth/access";
 
 export async function AccountPanel() {
-  const { owner } = await requireOwner();
+  const { member } = await requireMember();
   return (
     <div className="flex flex-col items-end gap-8 desktop:items-start">
-      <Meta className="hidden max-w-full truncate desktop:block">{owner.email}</Meta>
+      <Meta className="hidden max-w-full truncate desktop:block">{member.email}</Meta>
       <form action={signOut}>
         <Button type="submit" variant="ghost">
           Sign out
