@@ -1,0 +1,165 @@
+/*
+ * THE PRODUCTION OFFICE™ — DESIGN TOKENS
+ *
+ * Source of truth: Docs/Brand/somuch-design-system.md (§3 colour, §4 type, §5 space,
+ * §7 motion, §8 components, §11 application rules). The HTML styleguide is a visual
+ * reference only. Rationale and every deviation: Docs/design-tokens.md.
+ *
+ * Two layers:
+ *   1. PRIMITIVES (--sm-*) on :root. Raw brand values. They generate no utilities,
+ *      and components never reference them directly.
+ *   2. SEMANTIC (@theme). What a value means in the interface. These are the only
+ *      values that generate Tailwind utilities, so the default Tailwind palette,
+ *      spacing, radii, shadows and breakpoints are cleared on purpose.
+ *
+ * Values marked ADJUSTED differ from the brand documents for accessibility.
+ * To retune the app, edit this file. Run `npm test`: the contrast suite reads this file.
+ */
+
+:root {
+  /* ── Brand primitives (design system §3) ─────────────────────────────── */
+  --sm-ground: #0e0e0f;
+  --sm-surface: #161617;
+  --sm-line: #2a2a2c;
+  --sm-white: #ffffff;
+  --sm-magenta: #cc1773; /* ⚠ provisional: confirm against source artwork */
+  --sm-orange: #f26b29; /* ⚠ provisional: confirm against source artwork */
+
+  /* ── Accessibility-derived primitives (ADJUSTED, see Docs/design-tokens.md) ── */
+  --sm-magenta-light: #ea4c93; /* magenta as small TEXT: 5.5:1 on ground (brand magenta is 3.6:1) */
+  --sm-grey-control: #6b6b70; /* control boundaries: ≥3:1 on ground, surface and hover */
+
+  /* ── Motion (design system §7: soft crossfade, ~200–400ms, no spring) ── */
+  --motion-fast: 200ms;
+  --motion-base: 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+  }
+}
+
+@theme {
+  /* ── Colour: semantic ───────────────────────────────────────────────── */
+  --color-*: initial;
+
+  /* Grounds */
+  --color-ground: var(--sm-ground); /* every surface, the page */
+  --color-surface: var(--sm-surface); /* cards, raised panels */
+  --color-hover: rgb(255 255 255 / 0.04); /* NEW: hover/selected wash over ground or surface */
+  --color-scrim: rgb(14 14 15 / 0.8); /* NEW: behind dialogs */
+  --color-selection: rgb(255 255 255 / 0.2); /* NEW: text selection, neutral rather than an accent */
+
+  /* Lines */
+  --color-line: var(--sm-line); /* hairlines, dividers (decorative: 1.35:1) */
+  --color-line-control: var(--sm-grey-control); /* ADJUSTED: input & control edges */
+
+  /* Ink (type) */
+  --color-ink: var(--sm-white); /* headings, primary UI type, the number that matters */
+  --color-ink-body: rgb(255 255 255 / 0.7); /* body copy */
+  --color-ink-meta: rgb(255 255 255 / 0.5); /* ADJUSTED from 45%: labels, dates, metadata */
+  --color-inverse: var(--sm-ground); /* type on a white (primary) control */
+
+  /* State accents (design system §8/§11): functional only, never decoration */
+  --color-live: var(--sm-orange); /* live / running */
+  --color-attention: var(--sm-magenta); /* needs attention / in review: fills, rings, edges */
+  --color-attention-ink: var(--sm-magenta-light); /* ADJUSTED: the same meaning, as small text */
+  --color-focus: var(--sm-white); /* keyboard focus on buttons, links, nav */
+
+  /* ── Typography ─────────────────────────────────────────────────────── */
+  --text-*: initial;
+
+  /* App title only (Druk slot). Used by <AppTitle> and nothing else. */
+  --text-display-sm: 1.25rem;
+  --text-display-sm--line-height: 1.1;
+  --text-display-sm--letter-spacing: -0.02em;
+  --text-display-lg: 2.5rem;
+  --text-display-lg--line-height: 1.1;
+  --text-display-lg--letter-spacing: -0.02em;
+
+  /* Desk scale: a denser derivation of the site scale (§4) for a working tool */
+  --text-page: 2rem; /* page heading (site: 60/60) */
+  --text-page--line-height: 2.25rem;
+  --text-page--letter-spacing: -0.02em;
+  --text-title: 1.25rem; /* card / section title, Medium (site subhead: 32/35.2) */
+  --text-title--line-height: 1.625rem;
+  --text-title--letter-spacing: -0.01em;
+  --text-reading: 1.1rem; /* long-form reading: the site body, unchanged (17.6/26.4) */
+  --text-reading--line-height: 1.65rem;
+  --text-body: 0.9375rem; /* UI body (15/22) */
+  --text-body--line-height: 1.375rem;
+  --text-control: 0.875rem; /* buttons, nav, inputs (14/20) */
+  --text-control--line-height: 1.25rem;
+  --text-meta: 0.75rem; /* mono: dates, paths, tags (12/16) */
+  --text-meta--line-height: 1rem;
+  --text-meta--letter-spacing: 0.04em;
+  --text-label: 0.6875rem; /* mono caps: labels, status (11/16) */
+  --text-label--line-height: 1rem;
+  --text-label--letter-spacing: 0.12em;
+
+  /* ── Spacing (§5: 8px base; 8·16·24·40·64·96) ───────────────────────── */
+  /* Utilities are named by pixel value: p-16 is 16px, gap-24 is 24px. */
+  --spacing-*: initial;
+  --spacing-0: 0px;
+  --spacing-px: 1px;
+  --spacing-8: 8px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-40: 40px;
+  --spacing-64: 64px;
+  --spacing-96: 96px;
+  /* Half-steps: INSIDE controls and dense rows only (pending owner confirmation) */
+  --spacing-4: 4px;
+  --spacing-12: 12px;
+  --spacing-32: 32px;
+
+  /* ── Widths ─────────────────────────────────────────────────────────── */
+  --container-*: initial;
+  --container-sidebar: 15rem; /* 240px */
+  --container-reading: 40rem; /* ~62ch measure for reading text */
+  --container-dialog: 32rem;
+  --container-content: 67.5rem; /* 1080px: the site's max width, used where a page wants it */
+
+  /* ── Shape (§5: 4px controls, 10px cards; arch is for imagery only) ── */
+  --radius-*: initial;
+  --radius-control: 4px;
+  --radius-card: 10px;
+
+  /* ── No decorative depth: no shadows, glows or blurs inside the tool ─── */
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --blur-*: initial;
+
+  /* ── Breakpoints (§9) ───────────────────────────────────────────────── */
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 40rem; /* 640px */
+  --breakpoint-desktop: 64rem; /* 1024px */
+
+  /* ── Motion ─────────────────────────────────────────────────────────── */
+  --ease-*: initial;
+  --ease-soft: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --animate-*: initial;
+  --animate-breathe: breathe 1.6s var(--ease-soft) infinite;
+
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+}
+
+/* Font families point at variables set by src/styles/fonts.ts (inline so they resolve per element). */
+@theme inline {
+  --font-*: initial;
+  --font-title: var(--font-face-title); /* Druk Text Wide Heavy slot: the app title, once */
+  --font-sans: var(--font-face-sans); /* Vulf Sans slot */
+  --font-mono: var(--font-face-mono); /* Vulf Mono slot */
+}

@@ -1,0 +1,31 @@
+# dependencies
+/node_modules
+# next.js
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+# testing
+/coverage
+/test-results/
+/playwright-report/
+/playwright/.cache/
+# env — never commit secrets
+.env
+.env*.local
+.env.*
+!.env.example
+# os
+.DS_Store
+# vercel / supabase local state
+.vercel
+supabase/.temp/
+supabase/.branches/
+
+# Unlicensed font cuts (Druk Trial, Vulf Demo). Never commit, import or ship.
+/Brand Assets/Fonts/
+
+# misc
+*.pem
+npm-debug.log*
