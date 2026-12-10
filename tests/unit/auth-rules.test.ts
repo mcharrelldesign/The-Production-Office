@@ -86,6 +86,7 @@ describe("describeAuthError", () => {
       { name: "AuthRetryableFetchError", expect: /Can't reach/ },
       { code: "something_new", expect: /isn't available right now/ },
     ];
+    expect(describeAuthError({ status: 500, message: "Error sending magic link email" })).toMatch(/couldn't be sent/);
     for (const c of cases) {
       const message = describeAuthError({ ...c, message: leaked });
       expect(message).toMatch(c.expect);

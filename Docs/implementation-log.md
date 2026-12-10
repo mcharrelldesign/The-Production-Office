@@ -2,6 +2,19 @@
 
 Newest first. What changed, what's real, what's next. No claims beyond what was verified.
 
+## 2026-12-10 · Live on Vercel
+
+**Live:** https://the-production-office-three.vercel.app. Hosted Supabase was set up through the SQL Editor (`npm run db:bundle`), because this Mac's network blocks the Supabase CLI. Resend SMTP is on the studio subdomain. Megan signed in with an emailed code.
+
+**Fixes found while deploying**
+
+- Accept `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Vercel integration name) as the public key.
+- The config notice names the missing settings (names only, never values).
+- Accept 6–10 digit codes; hosted Supabase defaults to 8.
+- An SMTP send failure that Supabase reports with an "error sending … email" message now gets its own wording. Not reproduced here: the 535 we hit surfaced as "can't reach", which this change may not catch.
+
+**Not yet verified live:** invite → editor sign-in, and the uninvited-address check on the hosted project.
+
 ## 2026-12-09 · Slice 1b · Shared office by invitation, stacked title
 
 **Owner decisions:** invited people share the owner's workspace and can edit everything; host on Vercel + Supabase + Resend (ADR 0003). The title is stacked one word per line in a wide heavy face.

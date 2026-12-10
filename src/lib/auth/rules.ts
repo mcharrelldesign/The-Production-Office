@@ -64,6 +64,9 @@ export function describeAuthError(error: AuthErrorLike): string {
   if (code === "signup_disabled" || code === "otp_disabled" || code === "user_not_found") {
     return "This address can't sign in yet. Ask the owner for an invitation.";
   }
+  if (/sending .*email|smtp/i.test(error.message ?? "")) {
+    return "The code email couldn't be sent. Check the email (SMTP) settings in Supabase.";
+  }
   if (error.name === "AuthRetryableFetchError" || error.status === 0) {
     return "Can't reach the sign-in service. Check the connection, or that Supabase is running.";
   }
