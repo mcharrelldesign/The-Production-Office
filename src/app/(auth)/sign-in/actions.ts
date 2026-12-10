@@ -46,7 +46,7 @@ export async function signInAction(previous: SignInState, formData: FormData): P
   if (intent === "verify") {
     const token = normalizeCode(String(formData.get("code") ?? ""));
     const email = normalizeEmail(previous.email ?? "");
-    if (!token) return { step: "code", email, next, error: "Enter the 6-digit code from the email." };
+    if (!token) return { step: "code", email, next, error: "Enter the code from the email. It's 6 to 10 digits." };
 
     const wrongCode = { step: "code" as const, email, next, error: describeAuthError({ code: "otp_expired" }) };
     if (!z.email().safeParse(email).success) return wrongCode;

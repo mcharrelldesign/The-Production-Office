@@ -34,7 +34,7 @@ export function SignInForm({ next }: { next: string }) {
   return (
     <div className="flex flex-col gap-24">
       <p className="text-body text-ink-body" role="status">
-        {state.notice ?? "If that address can sign in, a 6-digit code is on its way."}{" "}
+        {state.notice ?? "If that address can sign in, a code is on its way."}{" "}
         <span className="text-ink">{state.email}</span>
       </p>
       <form action={action} className="flex flex-col gap-24" noValidate>
@@ -46,7 +46,7 @@ export function SignInForm({ next }: { next: string }) {
           inputMode="numeric"
           autoComplete="one-time-code"
           pattern="[0-9 -]*"
-          maxLength={9}
+          maxLength={14}
           autoFocus
           required
           hint="It expires in 10 minutes."

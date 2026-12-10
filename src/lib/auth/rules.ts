@@ -31,10 +31,13 @@ export function safeNextPath(next: string | null | undefined): string {
   return next;
 }
 
-/** Email codes are six digits. People paste them with spaces or dashes. */
+/**
+ * Email codes are 6–10 digits (Supabase's "Email OTP Length"; local config uses 6, hosted
+ * projects default to 8). People paste them with spaces or dashes.
+ */
 export function normalizeCode(input: string): string | null {
   const digits = input.replace(/[\s-]/g, "");
-  return /^\d{6}$/.test(digits) ? digits : null;
+  return /^\d{6,10}$/.test(digits) ? digits : null;
 }
 
 type AuthErrorLike = { code?: string | null; status?: number | null; name?: string | null; message?: string | null };

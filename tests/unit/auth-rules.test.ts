@@ -61,7 +61,8 @@ describe("isPublicPath", () => {
 });
 
 describe("normalizeCode", () => {
-  it("accepts six digits, forgiving spaces and dashes from copy-paste", () => {
+  it("accepts 6–10 digits, forgiving spaces and dashes from copy-paste", () => {
+    expect(normalizeCode("1234 5678")).toBe("12345678");
     expect(normalizeCode("123456")).toBe("123456");
     expect(normalizeCode(" 123 456 ")).toBe("123456");
     expect(normalizeCode("123-456")).toBe("123456");
@@ -69,7 +70,7 @@ describe("normalizeCode", () => {
 
   it("rejects anything else", () => {
     expect(normalizeCode("12345")).toBeNull();
-    expect(normalizeCode("1234567")).toBeNull();
+    expect(normalizeCode("12345678901")).toBeNull();
     expect(normalizeCode("12a456")).toBeNull();
   });
 });
