@@ -85,7 +85,9 @@ export type NewProject = z.infer<typeof newProjectSchema>;
 export function describeSaveError(error: { code?: string; message?: string } | null): string {
   const code = error?.code ?? "";
   if (code === "42P01" || code === "PGRST205" || /could not find the table/i.test(error?.message ?? "")) {
-    return "The database is missing the Advance tables. Run supabase/hosted-setup.sql in the Supabase SQL Editor.";
+    // The database's own wording names the missing table; it never contains user content.
+    const detail = (error?.message ?? "").slice(0, 160);
+    return `The database is missing the Advance tables. Run supabase/hosted-setup.sql in the Supabase SQL Editor. (${code}: ${detail})`;
   }
   if (code === "42501") return "The database refused this for your account. Ask the owner to check The Crew.";
   if (code === "23514") return "The database rejected that entry. Check the text and link.";
