@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { EmptyState, Notice } from "@/components/ui";
 import type { Member } from "@/lib/auth/access";
 import { crewEmails, listIdeas, listProjects } from "@/lib/db/ideas";
+import { describeSaveError } from "@/lib/domain/ideas";
 import type { IdeaState } from "@/lib/domain/vocabulary";
 import type { ServerSupabase } from "@/lib/supabase/server";
 import { IdeaCard } from "./idea-card";
@@ -40,7 +41,7 @@ export async function IdeaList({
   if (failed) {
     return (
       <Notice tone="attention" title="Couldn't load ideas">
-        The database didn&apos;t answer. Reload the page to try again.
+        {describeSaveError(failed).replace("Couldn't save that", "The database didn't answer")}
       </Notice>
     );
   }

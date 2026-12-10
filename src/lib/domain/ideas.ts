@@ -76,3 +76,18 @@ export const newProjectSchema = z.object({
   disclosure: z.enum(Object.keys(DISCLOSURE) as [keyof typeof DISCLOSURE, ...(keyof typeof DISCLOSURE)[]]),
 });
 export type NewProject = z.infer<typeof newProjectSchema>;
+
+/**
+ * Plain-language reason a database write failed, from its error code only (never the
+ * content). The missing-table case is the usual one after a deploy that ran ahead of
+ * its migration.
+ */
+export function describeSaveError(error: { code?: string; message?: string } | null): string {
+  const code = error?.code ?? "";
+  if (code === "42P01" || code === "PGRST205" || /could not find the table/i.test(error?.message ?? "")) {
+    return "The database is missing the Advance tables. Run supabase/hosted-setup.sql in the Supabase SQL Editor.";
+  }
+  if (code === "42501") return "The database refused this for your account. Ask the owner to check The Crew.";
+  if (code === "23514") return "The database rejected that entry. Check the text and link.";
+  return `Couldn't save that (${code || "no response"}). Try again.`;
+}

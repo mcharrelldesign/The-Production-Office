@@ -1,7 +1,14 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { linkLabel, newProjectSchema, normalizeTags, normalizeUrl, parseCapture } from "@/lib/domain/ideas";
+import {
+  describeSaveError,
+  linkLabel,
+  newProjectSchema,
+  normalizeTags,
+  normalizeUrl,
+  parseCapture,
+} from "@/lib/domain/ideas";
 import { DISCLOSURE, IDEA_STATE, PROJECT_KIND, PROJECT_STAGE } from "@/lib/domain/vocabulary";
 
 describe("normalizeUrl", () => {
@@ -74,4 +81,12 @@ describe("vocabulary matches the database", () => {
   ])("%s", (column, vocabulary) => {
     expect(checkValues(column)).toEqual(Object.keys(vocabulary).sort());
   });
+});
+
+it("explains save failures by code, without echoing content", () => {
+  expect(describeSaveError({ code: "PGRST205", message: "Could not find the table 'public.ideas'" })).toMatch(
+    /missing the Advance tables/,
+  );
+  expect(describeSaveError({ code: "42501" })).toMatch(/refused/);
+  expect(describeSaveError({ code: "XX000" })).toContain("XX000");
 });

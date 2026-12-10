@@ -24,7 +24,7 @@ export async function listIdeas(
   supabase: ServerSupabase,
   workspaceId: string,
   { state, query }: { state: IdeaState; query?: string },
-): Promise<{ ideas: IdeaRow[]; failed: boolean }> {
+): Promise<{ ideas: IdeaRow[]; failed: false | { code?: string; message?: string } }> {
   let request = supabase
     .from("ideas")
     .select(
@@ -37,7 +37,10 @@ export async function listIdeas(
   if (query) request = request.textSearch("search", query, { type: "websearch", config: "english" });
 
   const { data, error } = await request;
-  if (error) return { ideas: [], failed: true };
+  if (error) {
+    console.error("advance.list failed", { code: error.code });
+    return { ideas: [], failed: error };
+  }
   return {
     failed: false,
     ideas: data.map((row) => ({

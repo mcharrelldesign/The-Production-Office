@@ -3,7 +3,7 @@
 import { refresh } from "next/cache";
 import { z } from "zod";
 import { requireMember } from "@/lib/auth/access";
-import { newProjectSchema, normalizeTags, parseCapture } from "@/lib/domain/ideas";
+import { describeSaveError, newProjectSchema, normalizeTags, parseCapture } from "@/lib/domain/ideas";
 import type { ServerSupabase } from "@/lib/supabase/server";
 import type { CaptureState, EditState } from "./state";
 
@@ -23,7 +23,10 @@ export async function captureIdea(_previous: CaptureState, formData: FormData): 
   const { error } = await supabase
     .from("ideas")
     .insert({ workspace_id: member.workspace.id, raw_text: parsed.value.text, source_url: parsed.value.url });
-  if (error) return { text, url, errors: { form: "Couldn't save that. Try again." } };
+  if (error) {
+    console.error("advance.capture failed", { code: error.code });
+    return { text, url, errors: { form: describeSaveError(error) } };
+  }
 
   refresh();
   return { text: "", url: "", notice: "Captured. It's in the inbox." };
@@ -93,7 +96,10 @@ export async function updateIdea(_previous: EditState, formData: FormData): Prom
     .update({ raw_text: capture.value.text, source_url: capture.value.url, project_id: projectId })
     .eq("id", id.data)
     .eq("workspace_id", workspaceId);
-  if (updated.error) return { errors: { form: "Couldn't save the changes. Try again." } };
+  if (updated.error) {
+    console.error("advance.update failed", { code: updated.error.code });
+    return { errors: { form: describeSaveError(updated.error) } };
+  }
 
   const tagged = await replaceTags(supabase, workspaceId, id.data, normalizeTags(String(formData.get("tags") ?? "")));
   if (!tagged) return { errors: { form: "Saved, but the tags didn't update. Try again." } };
