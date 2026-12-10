@@ -14,12 +14,17 @@ Keys go straight from each dashboard into the next. Never paste them into chat, 
 
 1. Create a project at supabase.com. Pick the region nearest you and save the database password in your password manager.
 2. **Apply the schema** from this folder:
+
    ```bash
    npx supabase login
    npx supabase link --project-ref <your-project-ref>
    npx supabase db push
    ```
+
    `<your-project-ref>` is the id in the project's dashboard URL.
+
+   **If your network blocks the Supabase CLI** (login says "Transport error"): run `npm run db:bundle`, open `supabase/hosted-setup.sql`, and paste it into **SQL Editor → New query → Run**. It skips migrations already applied, so **re-run it whenever a new migration lands, before the new code deploys.**
+
 3. **Authentication → Sign In / Providers → Email:** Email provider on. "Allow new users to sign up" **on**: the invitation guard below decides who actually gets in. Email OTP length **6** (hosted projects default to 8; the app accepts 6–10), expiry **600** seconds.
 4. **Authentication → Hooks → Before User Created:** enable, type **Postgres**, function **`public.hook_before_user_created`**. Without this step, anyone could create an account. (They still couldn't see anything, but don't skip it.)
 5. **Authentication → Emails → Magic Link template:** subject `Your Production Office code`, body: paste `supabase/templates/sign-in-code.html`.

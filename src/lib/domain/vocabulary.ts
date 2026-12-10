@@ -61,3 +61,46 @@ export const CONCEPT_STATE = {
   rejected: { label: "Rejected", tone: "neutral" },
 } as const satisfies Record<string, { label: string; tone: "live" | "attention" | "neutral" }>;
 export type ConceptState = keyof typeof CONCEPT_STATE;
+
+/** Where a capture sits. The Advance shows the inbox; the Back Burner shows what's marinating. */
+export const IDEA_STATE = {
+  inbox: "Inbox",
+  marinating: "Marinating",
+  archived: "Archived",
+} as const;
+export type IdeaState = keyof typeof IDEA_STATE;
+
+/** Projects are first-class: something made or being explored (Docs/architecture.md). */
+export const PROJECT_KIND = {
+  product: "Product",
+  prototype: "Prototype",
+  experiment: "Experiment",
+  tool: "Tool",
+  writing: "Writing",
+  research: "Research",
+  other: "Other",
+} as const;
+export type ProjectKind = keyof typeof PROJECT_KIND;
+
+export const PROJECT_STAGE = {
+  exploring: "Exploring",
+  in_progress: "In progress",
+  released: "Released",
+  paused: "Paused",
+  archived: "Archived",
+} as const;
+export type ProjectStage = keyof typeof PROJECT_STAGE;
+
+/**
+ * What may be said about a project. Set by the owner, never inferred. `private` keeps a
+ * project out of AI context entirely; `abstract_only` lets it in without names.
+ */
+export const DISCLOSURE = {
+  private: { label: "Private", hint: "Never sent to the AI." },
+  abstract_only: {
+    label: "Abstract only",
+    hint: "The AI can use it, but keeps client, employer and product names out.",
+  },
+  public: { label: "Public", hint: "Can be named and described openly." },
+} as const;
+export type Disclosure = keyof typeof DISCLOSURE;

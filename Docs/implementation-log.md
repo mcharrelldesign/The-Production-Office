@@ -2,6 +2,32 @@
 
 Newest first. What changed, what's real, what's next. No claims beyond what was verified.
 
+## 2026-12-10 · Slice 2 · The Advance
+
+**Built**
+
+- Migration `0003_advance`: `projects` (kind, stage, **disclosure** default `private`, verified_facts, links), `ideas` (raw text, optional http(s) link, optional project, state `inbox · marinating · archived`, full-text search), `tags` and `idea_tags`. Every member can do the work; composite foreign keys keep links inside one office, and updates are granted column by column, so nothing can move a row between offices or forge `created_by`. Projects can't be deleted in M1.
+- **The Advance** (`/advance`): quick capture (text plus an optional link; bare addresses get `https://`, other schemes are refused; ⌘/Ctrl + Enter saves), Inbox and Archived views with counts, and search. Each idea shows who captured it and when. Edit in a dialog: text, link, comma-separated tags (lowercased, de-duplicated), and project, either picking one or starting one with name, stage and disclosure.
+- **The Back Burner** (`/back-burner`): marinating ideas. Marinate, Back to inbox and Archive move ideas between states. Delete is offered only on archived ideas and asks first.
+- The Office shows inbox and Back Burner counts, linking to each.
+- Vocabulary for project kind, stage, disclosure and idea state, with a unit test that keeps it identical to the database checks. A `SelectField` primitive.
+
+**Defaults chosen (reversible)**
+
+- New projects start **Private**: never sent to the AI. The hint text for each disclosure level says what it means.
+- Projects are created only from an idea's editor; there's no projects screen (architecture: not in M1).
+- Captures are rendered strictly as text; links open with `noopener noreferrer nofollow` and are labelled by host.
+
+**Verified**
+
+- 90 unit tests; 58/58 pgTAP (20 new: capture, forged `created_by`, blank text, bad link schemes, search, isolation between offices, cross-office project links, unique project names, tags, delete cascade); 12/12 Playwright on desktop and mobile, including capture → edit with tags and a new project → reload and search → marinate → Back Burner → archive → delete, with axe on the Advance, the edit dialog and the Back Burner. Production build.
+- Tried by hand in the dev server: capture, edit, search, Marinate, Back Burner. No console errors.
+- The axe helper now waits for animations to settle; it had measured the edit dialog mid-fade.
+
+**Hosted:** the live site needs migration 0003 run in the Supabase SQL Editor (`npm run db:bundle`) before this code deploys. Until then the Advance can't load or save.
+
+**Next.** Slice 3: the Rider (brand knowledge, versioned), then the Whiteboard and concept generation.
+
 ## 2026-12-10 · Live on Vercel
 
 **Live:** https://the-production-office-three.vercel.app. Hosted Supabase was set up through the SQL Editor (`npm run db:bundle`), because this Mac's network blocks the Supabase CLI. Resend SMTP is on the studio subdomain. Megan signed in with an emailed code.

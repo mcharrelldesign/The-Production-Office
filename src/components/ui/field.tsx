@@ -1,6 +1,12 @@
 "use client";
 
-import { useId, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from "react";
+import {
+  useId,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type SelectHTMLAttributes,
+  type TextareaHTMLAttributes,
+} from "react";
 import { cn } from "@/lib/cn";
 
 /**
@@ -111,6 +117,35 @@ export function TextAreaField({
         aria-describedby={describedBy(id, hint, error)}
         {...textarea}
       />
+    </FieldFrame>
+  );
+}
+
+/** Native select: keyboard and screen-reader behaviour for free; styled like the other controls. */
+export function SelectField({
+  label,
+  hint,
+  error,
+  optional,
+  hideLabel,
+  className,
+  id: idProp,
+  children,
+  ...select
+}: SharedProps & SelectHTMLAttributes<HTMLSelectElement>) {
+  const generated = useId();
+  const id = idProp ?? generated;
+  return (
+    <FieldFrame {...{ id, label, hint, error, optional, hideLabel, className }}>
+      <select
+        id={id}
+        className={cn(controlStyles, "h-40")}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy(id, hint, error)}
+        {...select}
+      >
+        {children}
+      </select>
     </FieldFrame>
   );
 }

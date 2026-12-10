@@ -6,7 +6,7 @@ _Human-led. Artificially staffed. Questionably supervised._
 
 ## Status
 
-**Milestone One, Slice 1b: sign-in and a shared office.** The owner signs in with an emailed code and invites people from The Crew; invited people sign in the same way and can edit everything. The Office has no content yet. Ideas, the Rider and generation come in later slices. `Docs/implementation-log.md` says exactly what works.
+**Milestone One, Slice 2: the Advance.** The owner signs in with an emailed code and invites people from The Crew; everyone in the office can capture ideas in the Advance, tag them, attach them to projects, marinate them on the Back Burner, archive and delete them. The Rider and concept generation come in later slices. `Docs/implementation-log.md` says exactly what works.
 
 ## Requirements
 

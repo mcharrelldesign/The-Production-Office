@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/shell/page-header";
-import { EmptyState, Label, Meta, Skeleton } from "@/components/ui";
+import Link from "next/link";
+import { Label, Meta, Metric, Skeleton } from "@/components/ui";
 import { requireMember } from "@/lib/auth/access";
+import { countIdeas } from "@/lib/db/ideas";
 
 export const metadata: Metadata = { title: "The Office" };
 
@@ -18,13 +20,26 @@ export default function OfficePage() {
 }
 
 async function Overview() {
-  const { member } = await requireMember();
+  const { member, supabase } = await requireMember();
+  const counts = await countIdeas(supabase, member.workspace.id);
   return (
     <div className="flex flex-col gap-40">
-      <EmptyState label="Nothing to review yet" title="The Office fills up once there's work">
-        This page will show what needs a decision, what&apos;s running and what&apos;s marinating, all from real
-        activity. Next to arrive: the Advance, for capturing ideas and the things you&apos;ve made.
-      </EmptyState>
+      <section aria-labelledby="ideas-heading" className="flex flex-col gap-24">
+        <h2 id="ideas-heading" className="text-title font-medium">
+          Ideas
+        </h2>
+        <div className="flex flex-wrap gap-40">
+          <Link href="/advance" className="rounded-control hover:opacity-80">
+            <Metric value={counts.inbox} caption="In the Advance" emphasis={counts.inbox > 0} />
+          </Link>
+          <Link href="/back-burner" className="rounded-control hover:opacity-80">
+            <Metric value={counts.marinating} caption="On the Back Burner" />
+          </Link>
+        </div>
+        <p className="max-w-reading text-body text-ink-body">
+          Concepts, review and what&apos;s running will show here once the Whiteboard exists.
+        </p>
+      </section>
 
       <dl className="grid gap-24 tablet:grid-cols-3">
         <div className="flex flex-col gap-4">

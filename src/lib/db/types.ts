@@ -3,6 +3,191 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      idea_tags: {
+        Row: {
+          created_at: string;
+          idea_id: string;
+          tag_id: string;
+          workspace_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          idea_id: string;
+          tag_id: string;
+          workspace_id: string;
+        };
+        Update: {
+          created_at?: string;
+          idea_id?: string;
+          tag_id?: string;
+          workspace_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "idea_tags_workspace_id_idea_id_fkey";
+            columns: ["workspace_id", "idea_id"];
+            isOneToOne: false;
+            referencedRelation: "ideas";
+            referencedColumns: ["workspace_id", "id"];
+          },
+          {
+            foreignKeyName: "idea_tags_workspace_id_tag_id_fkey";
+            columns: ["workspace_id", "tag_id"];
+            isOneToOne: false;
+            referencedRelation: "tags";
+            referencedColumns: ["workspace_id", "id"];
+          },
+        ];
+      };
+      ideas: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          origin: string;
+          project_id: string | null;
+          raw_text: string;
+          search: unknown;
+          source_url: string | null;
+          state: string;
+          updated_at: string;
+          workspace_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          origin?: string;
+          project_id?: string | null;
+          raw_text: string;
+          search?: never;
+          source_url?: string | null;
+          state?: string;
+          updated_at?: string;
+          workspace_id: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          origin?: string;
+          project_id?: string | null;
+          raw_text?: string;
+          search?: never;
+          source_url?: string | null;
+          state?: string;
+          updated_at?: string;
+          workspace_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "ideas_workspace_id_fkey";
+            columns: ["workspace_id"];
+            isOneToOne: false;
+            referencedRelation: "workspaces";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "ideas_workspace_id_project_id_fkey";
+            columns: ["workspace_id", "project_id"];
+            isOneToOne: false;
+            referencedRelation: "projects";
+            referencedColumns: ["workspace_id", "id"];
+          },
+        ];
+      };
+      projects: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          disclosure: string;
+          id: string;
+          kind: string;
+          links: string[];
+          released_on: string | null;
+          stage: string;
+          started_on: string | null;
+          summary: string | null;
+          title: string;
+          updated_at: string;
+          verified_facts: string[];
+          workspace_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          disclosure?: string;
+          id?: string;
+          kind?: string;
+          links?: string[];
+          released_on?: string | null;
+          stage?: string;
+          started_on?: string | null;
+          summary?: string | null;
+          title: string;
+          updated_at?: string;
+          verified_facts?: string[];
+          workspace_id: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          disclosure?: string;
+          id?: string;
+          kind?: string;
+          links?: string[];
+          released_on?: string | null;
+          stage?: string;
+          started_on?: string | null;
+          summary?: string | null;
+          title?: string;
+          updated_at?: string;
+          verified_facts?: string[];
+          workspace_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "projects_workspace_id_fkey";
+            columns: ["workspace_id"];
+            isOneToOne: false;
+            referencedRelation: "workspaces";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      tags: {
+        Row: {
+          created_at: string;
+          id: string;
+          name: string;
+          workspace_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          name: string;
+          workspace_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          name?: string;
+          workspace_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "tags_workspace_id_fkey";
+            columns: ["workspace_id"];
+            isOneToOne: false;
+            referencedRelation: "workspaces";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       workspace_invitations: {
         Row: {
           accepted_at: string | null;

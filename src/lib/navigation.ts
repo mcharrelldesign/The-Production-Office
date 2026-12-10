@@ -6,7 +6,7 @@
  */
 export const OFFICE_NAV = [
   { href: "/office", label: "The Office", descriptor: "Overview", short: "Office", key: "o", ready: true },
-  { href: "/advance", label: "The Advance", descriptor: "Inbox", short: "Advance", key: "a", ready: false },
+  { href: "/advance", label: "The Advance", descriptor: "Inbox", short: "Advance", key: "a", ready: true },
   { href: "/whiteboard", label: "The Whiteboard", descriptor: "Concepts", short: "Whiteboard", key: "w", ready: false },
   {
     href: "/back-burner",
@@ -14,7 +14,7 @@ export const OFFICE_NAV = [
     descriptor: "Marinating",
     short: "Back Burner",
     key: "b",
-    ready: false,
+    ready: true,
   },
   { href: "/rider", label: "The Rider", descriptor: "Brand knowledge", short: "Rider", key: "r", ready: false },
   { href: "/crew", label: "The Crew", descriptor: "Members", short: "Crew", key: "c", ready: true },
