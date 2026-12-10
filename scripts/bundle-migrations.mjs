@@ -56,7 +56,16 @@ for (const file of files) {
     "",
   );
 }
-lines.push("commit;", "");
+lines.push(
+  "commit;",
+  "",
+  "-- Tell the Supabase data API to pick up new tables straight away.",
+  "notify pgrst, 'reload schema';",
+  "",
+  "-- Should say 4 once the Advance tables are in place.",
+  "select count(*) as advance_tables from pg_tables where schemaname = 'public' and tablename in ('ideas', 'projects', 'tags', 'idea_tags');",
+  "",
+);
 
 writeFileSync("supabase/hosted-setup.sql", lines.join("\n"));
 console.log(`Wrote supabase/hosted-setup.sql (${files.length} migrations)`);
