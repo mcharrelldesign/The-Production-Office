@@ -1,7 +1,7 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { READY_NAV, type OfficeNavItem } from "@/lib/navigation";
 import { AppTitle } from "./app-title";
-import { SidebarNav, TabBarNav } from "./nav-links";
+import { SidebarNav, SidebarNavFallback, TabBarNav, TabBarNavFallback } from "./nav-links";
 
 /**
  * The quiet container. Desktop (≥1024): fixed sidebar + work area.
@@ -36,7 +36,9 @@ export function AppShell({
         <div className="px-24 pt-24 pb-40">
           <AppTitle />
         </div>
-        <SidebarNav items={items} currentHref={currentHref} preview={preview} />
+        <Suspense fallback={<SidebarNavFallback items={items} />}>
+          <SidebarNav items={items} currentHref={currentHref} preview={preview} />
+        </Suspense>
         {account && <div className="border-t border-line px-24 py-16">{account}</div>}
       </aside>
 
@@ -49,7 +51,9 @@ export function AppShell({
         {children}
       </main>
 
-      <TabBarNav items={items} currentHref={currentHref} preview={preview} />
+      <Suspense fallback={<TabBarNavFallback items={items} />}>
+        <TabBarNav items={items} currentHref={currentHref} preview={preview} />
+      </Suspense>
     </div>
   );
 }

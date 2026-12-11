@@ -61,8 +61,13 @@ export async function deleteIdea(formData: FormData): Promise<void> {
 export async function updateIdea(_previous: EditState, formData: FormData): Promise<EditState> {
   const { member, supabase } = await requireMember();
   const workspaceId = member.workspace.id;
+  const values = {
+    text: String(formData.get("text") ?? ""),
+    url: String(formData.get("url") ?? ""),
+    tags: String(formData.get("tags") ?? ""),
+  };
   const id = ideaId.safeParse(formData.get("ideaId"));
-  if (!id.success) return { errors: { form: "That idea couldn't be found." } };
+  if (!id.success) return { values, errors: { form: "That idea couldn't be found." } };
 
   const capture = parseCapture({ text: formData.get("text"), url: formData.get("url") });
   const projectChoice = String(formData.get("project") ?? "");
@@ -89,7 +94,7 @@ export async function updateIdea(_previous: EditState, formData: FormData): Prom
     else projectId = parsedProject.data;
   }
 
-  if (!capture.ok || Object.keys(errors).length) return { errors };
+  if (!capture.ok || Object.keys(errors).length) return { values, errors };
 
   const updated = await supabase
     .from("ideas")
@@ -98,11 +103,11 @@ export async function updateIdea(_previous: EditState, formData: FormData): Prom
     .eq("workspace_id", workspaceId);
   if (updated.error) {
     console.error("advance.update failed", { code: updated.error.code });
-    return { errors: { form: describeSaveError(updated.error) } };
+    return { values, errors: { form: describeSaveError(updated.error) } };
   }
 
   const tagged = await replaceTags(supabase, workspaceId, id.data, normalizeTags(String(formData.get("tags") ?? "")));
-  if (!tagged) return { errors: { form: "Saved, but the tags didn't update. Try again." } };
+  if (!tagged) return { values, errors: { form: "Saved, but the tags didn't update. Try again." } };
 
   refresh();
   return { saved: Date.now() };

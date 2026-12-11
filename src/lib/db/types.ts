@@ -158,6 +158,96 @@ export type Database = {
           },
         ];
       };
+      rider_entries: {
+        Row: {
+          archived_at: string | null;
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          kind: string;
+          position: number;
+          title: string;
+          updated_at: string;
+          workspace_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          archived_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          kind?: string;
+          position?: number;
+          title: string;
+          updated_at?: string;
+          workspace_id: string;
+        };
+        Update: {
+          archived_at?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          kind?: string;
+          position?: number;
+          title?: string;
+          updated_at?: string;
+          workspace_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "rider_entries_workspace_id_fkey";
+            columns: ["workspace_id"];
+            isOneToOne: false;
+            referencedRelation: "workspaces";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      rider_entry_versions: {
+        Row: {
+          body: string;
+          created_at: string;
+          created_by: string | null;
+          entry_id: string;
+          id: string;
+          note: string | null;
+          status: string;
+          version_number: number;
+          workspace_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          body: string;
+          created_at?: string;
+          created_by?: string | null;
+          entry_id: string;
+          id?: string;
+          note?: string | null;
+          status?: string;
+          version_number?: number;
+          workspace_id: string;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          created_by?: string | null;
+          entry_id?: string;
+          id?: string;
+          note?: string | null;
+          status?: string;
+          version_number?: number;
+          workspace_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "rider_entry_versions_workspace_id_entry_id_fkey";
+            columns: ["workspace_id", "entry_id"];
+            isOneToOne: false;
+            referencedRelation: "rider_entries";
+            referencedColumns: ["workspace_id", "id"];
+          },
+        ];
+      };
       tags: {
         Row: {
           created_at: string;

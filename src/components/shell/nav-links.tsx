@@ -14,13 +14,34 @@ type Props = {
   preview?: boolean;
 };
 
-function useCurrent(currentHref?: string) {
+type IsCurrent = (href: string) => boolean;
+type ListProps = { items: readonly OfficeNavItem[]; preview: boolean; isCurrent: IsCurrent };
+const nothingCurrent: IsCurrent = () => false;
+
+function useCurrent(currentHref?: string): IsCurrent {
   const pathname = usePathname();
   return (href: string) => (currentHref ? currentHref === href : isCurrentSection(pathname, href));
 }
 
+/**
+ * The navs read the URL, so on routes with dynamic segments they must sit inside
+ * <Suspense>. The fallbacks render the same links with nothing highlighted, so the
+ * static shell is complete and only the highlight streams in.
+ */
 export function SidebarNav({ items, currentHref, preview = false }: Props) {
-  const isCurrent = useCurrent(currentHref);
+  return <SidebarList items={items} preview={preview} isCurrent={useCurrent(currentHref)} />;
+}
+export function SidebarNavFallback({ items }: { items: readonly OfficeNavItem[] }) {
+  return <SidebarList items={items} preview={false} isCurrent={nothingCurrent} />;
+}
+export function TabBarNav({ items, currentHref, preview = false }: Props) {
+  return <TabBarList items={items} preview={preview} isCurrent={useCurrent(currentHref)} />;
+}
+export function TabBarNavFallback({ items }: { items: readonly OfficeNavItem[] }) {
+  return <TabBarList items={items} preview={false} isCurrent={nothingCurrent} />;
+}
+
+function SidebarList({ items, preview, isCurrent }: ListProps) {
   return (
     <nav aria-label="Primary" className="flex-1 px-12">
       <ul className="flex flex-col gap-4">
@@ -50,8 +71,7 @@ export function SidebarNav({ items, currentHref, preview = false }: Props) {
 }
 
 /** Bottom tab bar below the desktop breakpoint. Hidden when there's only one place to go. */
-export function TabBarNav({ items, currentHref, preview = false }: Props) {
-  const isCurrent = useCurrent(currentHref);
+function TabBarList({ items, preview, isCurrent }: ListProps) {
   if (items.length < 2) return null;
   return (
     <nav

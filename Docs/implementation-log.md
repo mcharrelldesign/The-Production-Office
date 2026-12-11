@@ -2,6 +2,28 @@
 
 Newest first. What changed, what's real, what's next. No claims beyond what was verified.
 
+## 2026-12-10 · Slice 3 · The Rider
+
+**Built**
+
+- Migration `0004_rider`: `rider_entries` (title, section, order, archived) and immutable `rider_entry_versions` (body, `provisional | approved`, change note). A trigger numbers versions per entry; there are no update or delete grants on versions, and entries are archived rather than deleted. Everyone in the office reads the Rider; only the owner writes (owner-only controls for the Rider, per the 2026-12-09 decision).
+- **The Rider** (`/rider`): entries in order with their current version, status, version number and date. The owner can add, edit (changed text or status saves a new version; title and section edit the entry), approve (a new approved version with the same text, so the provisional one stays on record), and archive or restore. Editors see it read-only.
+- **Start from the provisional direction:** in an empty Rider the owner can seed six provisional entries (direction, brand architecture, series, voice, boundaries, channels) taken from the brief's §01–§02 text. The creative system prompt and safety rules stay in code, above the Rider (brief §07).
+- **History** (`/rider/[id]`): every version with who saved it, when and why. The owner can restore an old version, which adds a new provisional version.
+- Failed saves keep what was typed, here and in the Advance's idea editor.
+- The shell's navs now sit inside `<Suspense>` with unhighlighted fallbacks, so routes with dynamic segments prerender (required by Next 16 instant navigations).
+
+**Verified**
+
+- 97 unit tests (including that the seed's key lines come from the brief, and that the vocabulary matches the database); 73/73 pgTAP (15 new: numbering, immutability, client can't pick version numbers, editors read but can't write, other offices invisible, no cross-office versions); 14/14 Playwright on desktop and mobile, including add → validation keeps typing → revise → approve → history → restore → archive → restore, with axe on the Rider, the dialog and the history page. Production build.
+- Tried by hand in the dev server: seeding the provisional direction, and the nav highlight on the history page.
+
+**Hosted:** needs migration 0004 run in the Production Office project's SQL Editor (`npm run db:bundle`) before this code deploys.
+
+**Note.** After `supabase db reset`, local Auth can briefly fall back to its default sign-in-link email because the template loads before the gateway is up. It reloads within seconds; restart the stack if codes don't arrive.
+
+**Next.** Slice 4: the Whiteboard: concept generation (mock provider first, then OpenAI), shortlist and marinate.
+
 ## 2026-12-10 · Slice 2 · The Advance
 
 **Built**

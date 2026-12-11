@@ -104,3 +104,24 @@ export const DISCLOSURE = {
   public: { label: "Public", hint: "Can be named and described openly." },
 } as const;
 export type Disclosure = keyof typeof DISCLOSURE;
+
+/** Sections of the Rider. Order here is the suggested order on the page. */
+export const RIDER_KIND = {
+  direction: "Editorial direction",
+  brand: "Brand architecture",
+  series: "Series",
+  voice: "Voice",
+  boundaries: "Boundaries",
+  channels: "Channels",
+  examples: "Examples",
+  preferences: "Preferences",
+  other: "Other",
+} as const;
+export type RiderKind = keyof typeof RIDER_KIND;
+
+/** A Rider version is provisional until the owner approves it. Approval is a new version. */
+export const RIDER_STATUS = {
+  provisional: { label: "Provisional", tone: "attention" },
+  approved: { label: "Approved", tone: "neutral" },
+} as const satisfies Record<string, { label: string; tone: "live" | "attention" | "neutral" }>;
+export type RiderStatus = keyof typeof RIDER_STATUS;

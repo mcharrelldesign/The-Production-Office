@@ -61,7 +61,7 @@ export function IdeaEditor({ idea, projects, label }: { idea: IdeaRow; projects:
               name="text"
               rows={5}
               required
-              defaultValue={idea.text}
+              defaultValue={state.values?.text ?? idea.text}
               error={state.errors?.text}
             />
             <TextField
@@ -71,7 +71,7 @@ export function IdeaEditor({ idea, projects, label }: { idea: IdeaRow; projects:
               inputMode="url"
               autoComplete="off"
               optional
-              defaultValue={idea.url ?? ""}
+              defaultValue={state.values?.url ?? idea.url ?? ""}
               error={state.errors?.url}
             />
             <TextField
@@ -79,7 +79,7 @@ export function IdeaEditor({ idea, projects, label }: { idea: IdeaRow; projects:
               name="tags"
               autoComplete="off"
               optional
-              defaultValue={idea.tags.join(", ")}
+              defaultValue={state.values?.tags ?? idea.tags.join(", ")}
               hint="Separate with commas."
             />
             <SelectField

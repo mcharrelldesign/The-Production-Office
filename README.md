@@ -6,7 +6,7 @@ _Human-led. Artificially staffed. Questionably supervised._
 
 ## Status
 
-**Milestone One, Slice 2: the Advance.** The owner signs in with an emailed code and invites people from The Crew; everyone in the office can capture ideas in the Advance, tag them, attach them to projects, marinate them on the Back Burner, archive and delete them. The Rider and concept generation come in later slices. `Docs/implementation-log.md` says exactly what works.
+**Milestone One, Slice 3: the Rider.** The owner signs in with an emailed code and invites people from The Crew; everyone in the office can capture ideas in the Advance, tag them, attach them to projects, marinate them on the Back Burner, archive and delete them. The Rider holds versioned brand knowledge, seeded from the brief's provisional direction; the owner edits and approves it, and everyone can read it. Concept generation comes next. `Docs/implementation-log.md` says exactly what works.
 
 ## Requirements
 

@@ -16,7 +16,7 @@ export const OFFICE_NAV = [
     key: "b",
     ready: true,
   },
-  { href: "/rider", label: "The Rider", descriptor: "Brand knowledge", short: "Rider", key: "r", ready: false },
+  { href: "/rider", label: "The Rider", descriptor: "Brand knowledge", short: "Rider", key: "r", ready: true },
   { href: "/crew", label: "The Crew", descriptor: "Members", short: "Crew", key: "c", ready: true },
 ] as const;
 
