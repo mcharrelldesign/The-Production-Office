@@ -3,6 +3,7 @@ import { ConceptCard } from "@/components/concepts/concept-card";
 import { EmptyState, Notice } from "@/components/ui";
 import type { ServerSupabase } from "@/lib/supabase/server";
 import { listConcepts } from "@/lib/db/concepts";
+import { describeLoadProblem } from "@/lib/db/errors";
 import type { ConceptState } from "@/lib/domain/vocabulary";
 import { DecisionBar } from "./decision-bar";
 
@@ -24,7 +25,7 @@ export async function ConceptList({
   if (failed) {
     return (
       <Notice tone="attention" title="Couldn't load concepts">
-        The database didn&apos;t answer. Reload the page to try again.
+        {describeLoadProblem(failed)}
       </Notice>
     );
   }

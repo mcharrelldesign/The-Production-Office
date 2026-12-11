@@ -1,5 +1,6 @@
 import "server-only";
 import type { ServerSupabase } from "@/lib/supabase/server";
+import type { DbProblem } from "./errors";
 import type { ConceptState, NatureKey, OutputTypeKey, SeriesKey, SocialFormatKey } from "@/lib/domain/vocabulary";
 
 /** Reads for the Whiteboard and the Back Burner. RLS scopes everything to the office. */
@@ -37,7 +38,7 @@ export async function listConcepts(
   supabase: ServerSupabase,
   workspaceId: string,
   state: ConceptState,
-): Promise<{ concepts: ConceptRow[]; failed: boolean }> {
+): Promise<{ concepts: ConceptRow[]; failed: false | DbProblem }> {
   const { data, error } = await supabase
     .from("concepts")
     .select(CONCEPT_FIELDS)
@@ -47,7 +48,7 @@ export async function listConcepts(
     .limit(100);
   if (error) {
     console.error("concepts.list failed", { code: error.code });
-    return { concepts: [], failed: true };
+    return { concepts: [], failed: error };
   }
   return {
     failed: false,

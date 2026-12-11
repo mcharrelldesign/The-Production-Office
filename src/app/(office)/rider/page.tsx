@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { PageHeader } from "@/components/shell/page-header";
 import { Button, Card, EmptyState, Meta, Notice, Skeleton, Status } from "@/components/ui";
 import { requireMember } from "@/lib/auth/access";
+import { describeLoadProblem } from "@/lib/db/errors";
 import { listRiderEntries, type RiderEntry } from "@/lib/db/rider";
 import { RIDER_KIND, RIDER_STATUS } from "@/lib/domain/vocabulary";
 import { approveRiderEntry, seedProvisionalRider, setRiderEntryArchived } from "./actions";
@@ -17,7 +18,7 @@ export default function RiderPage() {
       <PageHeader
         descriptor="Brand knowledge"
         title="The Rider"
-        intro="The brand's standing instructions: direction, voice, series and boundaries. When concept generation arrives, the current version of each entry is what it works from. Only the owner can change it."
+        intro="The brand's standing instructions: direction, voice, series and boundaries. Concept generation on the Whiteboard works from the current version of each entry. Only the owner can change it."
       />
       <Suspense fallback={<Skeleton className="h-96 w-full max-w-content" />}>
         <Rider />
@@ -40,7 +41,7 @@ async function Rider() {
   if (failed) {
     return (
       <Notice tone="attention" title="Couldn't load the Rider">
-        The database didn&apos;t answer. Reload the page to try again.
+        {describeLoadProblem(failed)}
       </Notice>
     );
   }

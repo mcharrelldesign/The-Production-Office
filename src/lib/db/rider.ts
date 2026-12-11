@@ -1,6 +1,7 @@
 import "server-only";
 import type { ServerSupabase } from "@/lib/supabase/server";
 import type { RiderKind, RiderStatus } from "@/lib/domain/vocabulary";
+import type { DbProblem } from "./errors";
 
 /** Reads for the Rider. RLS lets every member read; only the owner writes. */
 
@@ -51,7 +52,7 @@ function toVersion(row: VersionRow): RiderVersion {
 export async function listRiderEntries(
   supabase: ServerSupabase,
   workspaceId: string,
-): Promise<{ entries: RiderEntry[]; failed: boolean }> {
+): Promise<{ entries: RiderEntry[]; failed: false | DbProblem }> {
   const { data, error } = await supabase
     .from("rider_entries")
     .select(`id, title, kind, position, archived_at, rider_entry_versions(${VERSION_FIELDS})`)
@@ -62,7 +63,7 @@ export async function listRiderEntries(
     .limit(1, { referencedTable: "rider_entry_versions" });
   if (error) {
     console.error("rider.list failed", { code: error.code });
-    return { entries: [], failed: true };
+    return { entries: [], failed: error };
   }
   return {
     failed: false,
