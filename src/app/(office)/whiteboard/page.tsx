@@ -42,6 +42,10 @@ export default function WhiteboardPage({ searchParams }: PageProps<"/whiteboard"
   );
 }
 
+function tokens(usage: { inputTokens?: number; outputTokens?: number }) {
+  return ((usage.inputTokens ?? 0) + (usage.outputTokens ?? 0)).toLocaleString("en-US");
+}
+
 async function Whiteboard({ searchParams }: { searchParams: PageProps<"/whiteboard">["searchParams"] }) {
   const params = await searchParams;
   const view: View = params.view === "shortlisted" || params.view === "rejected" ? params.view : "proposed";
@@ -125,8 +129,12 @@ async function Whiteboard({ searchParams }: { searchParams: PageProps<"/whiteboa
               <li key={run.id} className="flex flex-wrap items-center justify-between gap-12 px-16 py-12">
                 <div className="flex min-w-0 flex-col gap-4">
                   <Meta>
-                    {date.format(new Date(run.createdAt))} · {run.provider === "mock" ? "Mock" : run.provider} ·{" "}
-                    {run.concepts} {run.concepts === 1 ? "concept" : "concepts"}
+                    {date.format(new Date(run.createdAt))} · {run.provider === "mock" ? "Mock" : `OpenAI ${run.model}`}{" "}
+                    · {run.concepts} {run.concepts === 1 ? "concept" : "concepts"}
+                    {run.provider !== "mock" &&
+                      run.usage?.inputTokens !== undefined &&
+                      ` · ${tokens(run.usage)} tokens`}
+                    {run.usage?.costUsd !== undefined && ` · about US$${run.usage.costUsd.toFixed(3)}`}
                   </Meta>
                   {run.error && <p className="text-body text-ink-body">{run.error}</p>}
                 </div>

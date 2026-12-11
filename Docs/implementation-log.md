@@ -2,6 +2,30 @@
 
 Newest first. What changed, what's real, what's next. No claims beyond what was verified.
 
+## 2026-12-10 · Slice 5 · OpenAI provider
+
+**Built**
+
+- `openai` SDK 7.72.0 (pinned). `src/lib/ai/providers/openai.ts` calls the **Responses API** with `responses.parse` and a strict `zodTextFormat` schema. The brief's system prompt goes in `instructions`; task, Rider, instruction and sources are separate labelled inputs. It sends `store: false`, a 12,000-token output cap and the optional `reasoning.effort`, with one SDK retry.
+- Incomplete responses, refusals and empty output fail the run with a plain reason. SDK errors map to actionable messages: bad key, unknown model, out of credit vs rate-limited, OpenAI-side failure, timeout. Keys and prompts never appear in messages or logs.
+- The provider's strict schema has no length limits (`conceptBatchWireSchema`). The existing `conceptBatchSchema` limits and the deterministic validator still run afterwards, so oversized output fails validation and isn't saved.
+- `src/lib/ai/config.ts` reads OpenAI settings only when `AI_PROVIDER=openai`, outside the core `env()`, so a missing or malformed key fails a run, not the app. `AI_DAILY_RUN_LIMIT` and `AI_TIMEOUT_MS` are now read. `.env.example` lists exactly what's used.
+- Recent runs show the model, token count and, if prices are configured, an estimated cost.
+- `Docs/deployment.md` §5: setting it up in Vercel.
+
+**Not verified, stated plainly**
+
+- **No real OpenAI call has been made.** OpenAI's site and documentation are blocked from this Mac's network (a Cloud-Data-Protection filter). So the model id, prices and live behaviour couldn't be checked. The SDK's own types were used for the request shape.
+- The model is deliberately **not hard-coded**: `OPENAI_TEXT_MODEL` must be set, and Megan chooses it from her OpenAI dashboard.
+- The first live run on Vercel is the real test.
+
+**Verified**
+
+- 121 unit tests. The new ones use a fake OpenAI client: request shape, `store: false`, reasoning on and off, parsed output and usage and cost, incomplete and refusal and empty, error mapping including that the key is never echoed, settings validation, limits, and that the strict schema marks every field required with no extra properties.
+- 89/89 pgTAP and 16/16 Playwright (mock path) still pass; production build.
+
+**Next.** Megan adds the key and model in Vercel and runs a small batch. Then M1 wrap-up: review the live concept quality, and the open design decisions.
+
 ## 2026-12-10 · Slice 4 · The Whiteboard (stand-in generator)
 
 **Built**

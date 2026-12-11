@@ -44,3 +44,28 @@ export const conceptBatchSchema = z.object({
   concepts: z.array(conceptOutputSchema).min(1).max(CONCEPT_COUNT.max),
 });
 export type ConceptBatch = z.infer<typeof conceptBatchSchema>;
+
+/**
+ * The same shape without length or count limits, for the provider's strict JSON schema.
+ * Structured outputs guarantee the shape; our own limits are enforced afterwards by
+ * conceptBatchSchema, so an over-long field fails validation instead of the request.
+ */
+export const conceptBatchWireSchema = z.object({
+  concepts: z.array(
+    z.object({
+      title: z.string(),
+      hook: z.string(),
+      premise: z.string(),
+      audience: z.string(),
+      whyItMatters: z.string(),
+      visualDirection: z.string(),
+      series: z.enum(keys(SERIES)).nullable(),
+      nature: z.enum(keys(NATURE)),
+      outputs: z.array(
+        z.object({ type: z.enum(keys(OUTPUT_TYPE)), format: z.enum(keys(SOCIAL_FORMAT)).nullable(), why: z.string() }),
+      ),
+      sourceRefs: z.array(z.string()),
+      claimFlags: z.array(z.object({ claim: z.string(), reason: z.string() })),
+    }),
+  ),
+});

@@ -111,12 +111,14 @@ export type RunRow = {
   error: string | null;
   createdAt: string;
   concepts: number;
+  model: string;
+  usage: { inputTokens?: number; outputTokens?: number; costUsd?: number } | null;
 };
 
 export async function recentRuns(supabase: ServerSupabase, workspaceId: string, limit = 5): Promise<RunRow[]> {
   const { data } = await supabase
     .from("generation_runs")
-    .select("id, provider, state, error_summary, created_at, concepts(count)")
+    .select("id, provider, model, usage, state, error_summary, created_at, concepts(count)")
     .eq("workspace_id", workspaceId)
     .order("created_at", { ascending: false })
     .limit(limit);
@@ -126,6 +128,8 @@ export async function recentRuns(supabase: ServerSupabase, workspaceId: string, 
     state: r.state as RunRow["state"],
     error: r.error_summary,
     createdAt: r.created_at,
+    model: r.model,
+    usage: r.usage as RunRow["usage"],
     concepts: (r.concepts as unknown as { count: number }[])[0]?.count ?? 0,
   }));
 }

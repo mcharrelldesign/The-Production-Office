@@ -6,7 +6,7 @@ _Human-led. Artificially staffed. Questionably supervised._
 
 ## Status
 
-**Milestone One, Slice 4: the Whiteboard (stand-in generator).** Sign in with an emailed code; invite people from The Crew. Capture ideas in the Advance and link them to projects; keep versioned brand knowledge in the Rider. On the Whiteboard, generate concepts from one idea or the whole idea bank, then shortlist, marinate or reject them. Generation currently uses a clearly labelled stand-in (mock) generator; the OpenAI connection is the next slice. `Docs/implementation-log.md` says exactly what works.
+**Milestone One, Slice 5: the Whiteboard with OpenAI.** Sign in with an emailed code; invite people from The Crew. Capture ideas in the Advance and link them to projects; keep versioned brand knowledge in the Rider. On the Whiteboard, generate concepts from one idea or the whole idea bank, then shortlist, marinate or reject them. Generation uses OpenAI once `AI_PROVIDER=openai`, a key and a model are set (Docs/deployment.md §5); otherwise a clearly labelled stand-in (mock) generator. `Docs/implementation-log.md` says exactly what works.
 
 ## Requirements
 

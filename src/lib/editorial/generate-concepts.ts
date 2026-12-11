@@ -1,7 +1,7 @@
 import "server-only";
 import type { Member } from "@/lib/auth/access";
 import { buildConceptContext, type IdeaInput, type ProjectInput, type RiderInput } from "@/lib/ai/context";
-import { conceptProvider, ProviderError } from "@/lib/ai/providers";
+import { aiLimits, conceptProvider, ProviderError } from "@/lib/ai/providers";
 import { CONCEPT_PROMPT_VERSION, conceptBatchSchema } from "@/lib/ai/schemas";
 import { validateConcepts } from "@/lib/ai/validate";
 import { listRiderEntries } from "@/lib/db/rider";
@@ -17,9 +17,6 @@ import type { ServerSupabase } from "@/lib/supabase/server";
  * A run is marked failed, with a short reason, whenever anything goes wrong; nothing
  * partial is saved as a success. Logs carry codes and counts only, never content.
  */
-
-export const DAILY_RUN_LIMIT = 20;
-const PROVIDER_TIMEOUT_MS = 90_000;
 
 export type GenerateRequest = {
   focusIdeaId: string | null;
@@ -51,16 +48,17 @@ export async function generateConcepts(
       : { ok: true, runId: existing.data.id, created: 0, reused: true };
   }
 
+  const limits = aiLimits();
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
   const recent = await supabase
     .from("generation_runs")
     .select("id", { count: "exact", head: true })
     .eq("workspace_id", workspaceId)
     .gte("created_at", since);
-  if ((recent.count ?? 0) >= DAILY_RUN_LIMIT) {
+  if ((recent.count ?? 0) >= limits.dailyRunLimit) {
     return {
       ok: false,
-      error: `That's ${DAILY_RUN_LIMIT} generations in the last 24 hours, the daily limit. Try again later.`,
+      error: `That's ${limits.dailyRunLimit} generations in the last 24 hours, the daily limit. Try again later.`,
     };
   }
 
@@ -118,7 +116,7 @@ export async function generateConcepts(
       new Promise<never>((_, reject) =>
         setTimeout(
           () => reject(new ProviderError("The generator took too long. Try again.", true)),
-          PROVIDER_TIMEOUT_MS,
+          limits.timeoutMs + 5_000,
         ),
       ),
     ]);

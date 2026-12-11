@@ -59,6 +59,22 @@ Supabase's built-in mailer only sends a couple of emails an hour, and only to yo
 
 3. Deploy. Then go back to Supabase step 1.6 and set the Site URL.
 
+## 5 · OpenAI (real concepts)
+
+Until this is set, the Whiteboard uses the stand-in generator and labels everything Mock.
+
+1. At **platform.openai.com**, use an API account with billing set up (separate from ChatGPT). Set a **monthly budget limit** under Settings → Limits.
+2. **API keys → Create new secret key.** Copy it once; it starts with `sk-`. Never paste it into chat, a document or the code.
+3. Pick a model: in the OpenAI dashboard's model list or Playground, choose a current general-purpose text model that supports Structured Outputs, and note its exact id and its per-million-token prices.
+4. **Vercel → Settings → Environment Variables**, for Production:
+   - `OPENAI_API_KEY` = the secret key. Leave the type as **Secret/Sensitive**, never `NEXT_PUBLIC_`.
+   - `OPENAI_TEXT_MODEL` = the model id.
+   - `AI_PROVIDER` = `openai`.
+   - Optional: `OPENAI_REASONING_EFFORT` (`low` is a sensible start), and `OPENAI_PRICE_INPUT_PER_MTOK` / `OPENAI_PRICE_OUTPUT_PER_MTOK` in US dollars for a cost estimate per run.
+5. **Redeploy.** On the Whiteboard the Mock notice disappears; generate a small batch (2) first. Recent runs shows the model, tokens and, with prices set, an estimated cost.
+
+If a setting is wrong, the run fails with a message naming it (for example “OpenAI rejected the API key”). The rest of the app keeps working. To switch back, set `AI_PROVIDER` to `mock` and redeploy.
+
 ## 4 · Let people in
 
 1. Open your Vercel address, sign in with your owner email, and check your real inbox for the code.
