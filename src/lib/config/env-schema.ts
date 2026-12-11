@@ -7,6 +7,8 @@ const schema = z.object({
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.preprocess(empty, z.string().min(1)),
   NEXT_PUBLIC_SITE_URL: z.preprocess(empty, z.url().default("http://localhost:3000")),
   APP_OWNER_EMAIL: z.preprocess(empty, z.email()),
+  /** Which creative provider generation uses. Mock needs no credentials and is always labelled. */
+  AI_PROVIDER: z.preprocess(empty, z.enum(["mock", "openai"]).default("mock")),
   APP_TIMEZONE: z.preprocess(
     empty,
     z

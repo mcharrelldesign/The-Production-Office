@@ -2,6 +2,43 @@
 
 Newest first. What changed, what's real, what's next. No claims beyond what was verified.
 
+## 2026-12-10 · Slice 4 · The Whiteboard (stand-in generator)
+
+**Built**
+
+- Migration `0005_whiteboard`: `generation_runs` (provider, model, prompt version, request, a **context manifest** of the exact Rider versions, ideas and projects used, state, usage, short error, idempotency key), `concepts` (the architecture's fields, outputs array plus `primary_output`, claim and quality flags, state), `concept_sources` (exactly one idea or project each) and append-only `feedback`. Generated content can't be edited in place; decisions are stamped with who and when by a trigger and never return to `proposed`.
+- AI layer (`src/lib/ai`): the `generate_concepts` output schema; a context builder; the prompt; a provider interface; the **mock provider**; and a deterministic validator.
+  - **Context builder:** Rider current versions, then ideas and linked projects, with short handles (R1, I1, P1) and size caps. **Private projects never enter context**, not even by name; in a fresh batch, ideas filed under a private project stay out too. **Abstract-only projects** go in without their name or summary, with an instruction to keep names out.
+  - **Prompt:** the brief's provisional system prompt first, then task, Rider, your instruction and fenced, untrusted sources.
+  - **Validator:** drops cited handles that weren't supplied; flags work-in-progress or completed-work claims that no cited project's stage supports; keeps social format only for social outputs; drops repeated hooks.
+- Orchestration (`src/lib/editorial/generate-concepts.ts`): idempotent per form submission, 20 runs per office per 24 hours, 90-second provider timeout. Every failure marks the run failed with a short reason and saves nothing partial. Logs hold codes only.
+- **The Whiteboard** (`/whiteboard`):
+  - Generate from one idea, or a fresh batch from the Rider and the idea bank. 1–6 concepts, with an optional one-off instruction.
+  - Views for Awaiting decision, Shortlisted and Rejected. Shortlist, Marinate, and Reject with an optional reason; rejected concepts can be reconsidered. Each decision is also written to feedback.
+  - Recent runs with their outcome and any error.
+- Elsewhere: marinating concepts join the Back Burner. Ideas get a **Concepts** link that opens the Whiteboard with the idea chosen. The Office shows concepts awaiting a decision and shortlisted.
+- `AI_PROVIDER` (default `mock`) is now read. `openai` shows a plain "not built yet" message.
+
+**Placeholder, stated plainly:** the mock generator doesn't write ideas. It arranges your inputs into correctly shaped placeholders, labelled Mock on every card and in a notice on the page, so the whole flow can be exercised. Real concepts arrive with the OpenAI slice.
+
+**Verified**
+
+- 107 unit tests, including:
+  - private projects absent from the rendered request;
+  - abstract-only names and summaries withheld;
+  - prompt order and fencing;
+  - caps;
+  - every validator rule;
+  - the mock passing schema and validation;
+  - decision rules.
+- 89/89 pgTAP (16 new: idempotency key, output count, sources need exactly one target, no cross-office sources, decision stamping, no return to proposed, no editing generated text, no deletes, append-only feedback, isolation).
+- 16/16 Playwright on desktop and mobile: capture → Concepts link → generate 3 → shortlist / marinate / reject with reason → Shortlisted view, Back Burner, Rejected → reconsider. With axe.
+- Tried by hand in the dev server; found and fixed identical mock hooks from a single idea being de-duplicated down to one concept.
+
+**Hosted:** needs migration 0005 run in the Production Office SQL Editor (`npm run db:bundle`) before this code deploys.
+
+**Next.** Slice 5: the OpenAI provider (Responses API, structured output, verified model id), usage and cost logging, then the remaining M1 polish.
+
 ## 2026-12-10 · Slice 3 · The Rider
 
 **Built**

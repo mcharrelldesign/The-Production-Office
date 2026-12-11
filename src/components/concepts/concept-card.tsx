@@ -36,6 +36,8 @@ export interface ConceptCardData {
   visualDirection: string;
   claimFlags: { claim: string; reason: string }[];
   sourceRefs: string[];
+  /** Notes from the deterministic checks (unknown sources, missing citations). */
+  qualityNotes?: string[];
   /** Mock output is always labelled as such (owner brief §07). */
   mock?: boolean;
 }
@@ -114,6 +116,16 @@ export function ConceptCard({
             ))}
           </ul>
         </div>
+
+        {concept.qualityNotes && concept.qualityNotes.length > 0 && (
+          <ul className="flex flex-col gap-4">
+            {concept.qualityNotes.map((note) => (
+              <li key={note}>
+                <Meta>Check · {note}</Meta>
+              </li>
+            ))}
+          </ul>
+        )}
 
         <div className="flex flex-wrap items-center gap-12">
           {concept.series && <Meta>{NATURE[concept.nature]}</Meta>}

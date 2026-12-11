@@ -3,6 +3,259 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      concept_sources: {
+        Row: {
+          concept_id: string;
+          id: string;
+          idea_id: string | null;
+          project_id: string | null;
+          workspace_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          concept_id: string;
+          id?: string;
+          idea_id?: string | null;
+          project_id?: string | null;
+          workspace_id: string;
+        };
+        Update: {
+          concept_id?: string;
+          id?: string;
+          idea_id?: string | null;
+          project_id?: string | null;
+          workspace_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "concept_sources_workspace_id_concept_id_fkey";
+            columns: ["workspace_id", "concept_id"];
+            isOneToOne: false;
+            referencedRelation: "concepts";
+            referencedColumns: ["workspace_id", "id"];
+          },
+          {
+            foreignKeyName: "concept_sources_workspace_id_idea_id_fkey";
+            columns: ["workspace_id", "idea_id"];
+            isOneToOne: false;
+            referencedRelation: "ideas";
+            referencedColumns: ["workspace_id", "id"];
+          },
+          {
+            foreignKeyName: "concept_sources_workspace_id_project_id_fkey";
+            columns: ["workspace_id", "project_id"];
+            isOneToOne: false;
+            referencedRelation: "projects";
+            referencedColumns: ["workspace_id", "id"];
+          },
+        ];
+      };
+      concepts: {
+        Row: {
+          audience: string;
+          claim_flags: NonNullable<Json>;
+          created_at: string;
+          decided_at: string | null;
+          decided_by: string | null;
+          generation_run_id: string;
+          hook: string;
+          id: string;
+          nature: string;
+          outputs: NonNullable<Json>;
+          premise: string;
+          primary_output: string;
+          quality_flags: NonNullable<Json>;
+          series: string | null;
+          social_format: string | null;
+          state: string;
+          title: string;
+          updated_at: string;
+          visual_direction: string;
+          why_it_matters: string;
+          workspace_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          audience: string;
+          claim_flags?: NonNullable<Json>;
+          created_at?: string;
+          decided_at?: string | null;
+          decided_by?: string | null;
+          generation_run_id: string;
+          hook: string;
+          id?: string;
+          nature: string;
+          outputs: NonNullable<Json>;
+          premise: string;
+          primary_output: string;
+          quality_flags?: NonNullable<Json>;
+          series?: string | null;
+          social_format?: string | null;
+          state?: string;
+          title: string;
+          updated_at?: string;
+          visual_direction: string;
+          why_it_matters: string;
+          workspace_id: string;
+        };
+        Update: {
+          audience?: string;
+          claim_flags?: NonNullable<Json>;
+          created_at?: string;
+          decided_at?: string | null;
+          decided_by?: string | null;
+          generation_run_id?: string;
+          hook?: string;
+          id?: string;
+          nature?: string;
+          outputs?: NonNullable<Json>;
+          premise?: string;
+          primary_output?: string;
+          quality_flags?: NonNullable<Json>;
+          series?: string | null;
+          social_format?: string | null;
+          state?: string;
+          title?: string;
+          updated_at?: string;
+          visual_direction?: string;
+          why_it_matters?: string;
+          workspace_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "concepts_workspace_id_generation_run_id_fkey";
+            columns: ["workspace_id", "generation_run_id"];
+            isOneToOne: false;
+            referencedRelation: "generation_runs";
+            referencedColumns: ["workspace_id", "id"];
+          },
+        ];
+      };
+      feedback: {
+        Row: {
+          concept_id: string | null;
+          created_at: string;
+          created_by: string | null;
+          decision: string;
+          id: string;
+          idea_id: string | null;
+          note: string | null;
+          reasons: string[];
+          suggest_as_rule: boolean;
+          workspace_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          concept_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          decision: string;
+          id?: string;
+          idea_id?: string | null;
+          note?: string | null;
+          reasons?: string[];
+          suggest_as_rule?: boolean;
+          workspace_id: string;
+        };
+        Update: {
+          concept_id?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          decision?: string;
+          id?: string;
+          idea_id?: string | null;
+          note?: string | null;
+          reasons?: string[];
+          suggest_as_rule?: boolean;
+          workspace_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "feedback_workspace_id_concept_id_fkey";
+            columns: ["workspace_id", "concept_id"];
+            isOneToOne: false;
+            referencedRelation: "concepts";
+            referencedColumns: ["workspace_id", "id"];
+          },
+          {
+            foreignKeyName: "feedback_workspace_id_fkey";
+            columns: ["workspace_id"];
+            isOneToOne: false;
+            referencedRelation: "workspaces";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "feedback_workspace_id_idea_id_fkey";
+            columns: ["workspace_id", "idea_id"];
+            isOneToOne: false;
+            referencedRelation: "ideas";
+            referencedColumns: ["workspace_id", "id"];
+          },
+        ];
+      };
+      generation_runs: {
+        Row: {
+          context_manifest: NonNullable<Json>;
+          created_at: string;
+          error_summary: string | null;
+          finished_at: string | null;
+          id: string;
+          idempotency_key: string;
+          model: string;
+          prompt_version: string;
+          provider: string;
+          request: NonNullable<Json>;
+          started_by: string | null;
+          state: string;
+          task: string;
+          usage: Json | null;
+          workspace_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          context_manifest?: NonNullable<Json>;
+          created_at?: string;
+          error_summary?: string | null;
+          finished_at?: string | null;
+          id?: string;
+          idempotency_key: string;
+          model: string;
+          prompt_version: string;
+          provider: string;
+          request?: NonNullable<Json>;
+          started_by?: string | null;
+          state?: string;
+          task: string;
+          usage?: Json | null;
+          workspace_id: string;
+        };
+        Update: {
+          context_manifest?: NonNullable<Json>;
+          created_at?: string;
+          error_summary?: string | null;
+          finished_at?: string | null;
+          id?: string;
+          idempotency_key?: string;
+          model?: string;
+          prompt_version?: string;
+          provider?: string;
+          request?: NonNullable<Json>;
+          started_by?: string | null;
+          state?: string;
+          task?: string;
+          usage?: Json | null;
+          workspace_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "generation_runs_workspace_id_fkey";
+            columns: ["workspace_id"];
+            isOneToOne: false;
+            referencedRelation: "workspaces";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       idea_tags: {
         Row: {
           created_at: string;

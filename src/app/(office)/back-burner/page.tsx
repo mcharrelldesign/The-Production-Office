@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/shell/page-header";
 import { Skeleton } from "@/components/ui";
 import { requireMember } from "@/lib/auth/access";
 import { IdeaList } from "../advance/idea-list";
+import { ConceptList } from "../whiteboard/concept-list";
 
 export const metadata: Metadata = { title: "The Back Burner" };
 
@@ -13,7 +14,7 @@ export default function BackBurnerPage() {
       <PageHeader
         descriptor="Marinating"
         title="The Back Burner"
-        intro="Ideas set aside for later. Not rejected, just not now. Marinating concepts will join them once the Whiteboard exists."
+        intro="Ideas and concepts set aside for later. Not rejected, just not now."
       />
       <Suspense fallback={<Skeleton className="h-96 w-full max-w-content" />}>
         <Marinating />
@@ -25,15 +26,37 @@ export default function BackBurnerPage() {
 async function Marinating() {
   const { member, supabase } = await requireMember();
   return (
-    <IdeaList
-      member={member}
-      supabase={supabase}
-      state="marinating"
-      heading="Marinating ideas"
-      empty={{
-        title: "Nothing marinating",
-        body: "In the Advance, choose Marinate on an idea to park it here.",
-      }}
-    />
+    <div className="flex flex-col gap-40">
+      <section aria-labelledby="bb-concepts" className="flex flex-col gap-16">
+        <h2 id="bb-concepts" className="text-title font-medium">
+          Concepts
+        </h2>
+        <ConceptList
+          supabase={supabase}
+          workspaceId={member.workspace.id}
+          state="marinating"
+          label="Marinating concepts"
+          empty={{
+            title: "No concepts marinating",
+            body: "On the Whiteboard, choose Marinate on a concept to park it here.",
+          }}
+        />
+      </section>
+      <section aria-labelledby="bb-ideas" className="flex flex-col gap-16">
+        <h2 id="bb-ideas" className="text-title font-medium">
+          Ideas
+        </h2>
+        <IdeaList
+          member={member}
+          supabase={supabase}
+          state="marinating"
+          heading="Marinating ideas"
+          empty={{
+            title: "Nothing marinating",
+            body: "In the Advance, choose Marinate on an idea to park it here.",
+          }}
+        />
+      </section>
+    </div>
   );
 }

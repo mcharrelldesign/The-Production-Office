@@ -17,6 +17,7 @@ export function env(): AppEnv {
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
     APP_OWNER_EMAIL: process.env.APP_OWNER_EMAIL,
     APP_TIMEZONE: process.env.APP_TIMEZONE,
+    AI_PROVIDER: process.env.AI_PROVIDER,
   });
   return cached;
 }

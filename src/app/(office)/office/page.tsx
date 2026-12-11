@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/shell/page-header";
 import Link from "next/link";
 import { Label, Meta, Metric, Skeleton } from "@/components/ui";
 import { requireMember } from "@/lib/auth/access";
+import { countConcepts } from "@/lib/db/concepts";
 import { countIdeas } from "@/lib/db/ideas";
 
 export const metadata: Metadata = { title: "The Office" };
@@ -21,14 +22,23 @@ export default function OfficePage() {
 
 async function Overview() {
   const { member, supabase } = await requireMember();
-  const counts = await countIdeas(supabase, member.workspace.id);
+  const [counts, concepts] = await Promise.all([
+    countIdeas(supabase, member.workspace.id),
+    countConcepts(supabase, member.workspace.id),
+  ]);
   return (
     <div className="flex flex-col gap-40">
       <section aria-labelledby="ideas-heading" className="flex flex-col gap-24">
         <h2 id="ideas-heading" className="text-title font-medium">
-          Ideas
+          The work
         </h2>
         <div className="flex flex-wrap gap-40">
+          <Link href="/whiteboard" className="rounded-control hover:opacity-80">
+            <Metric value={concepts.proposed} caption="Concepts awaiting a decision" emphasis={concepts.proposed > 0} />
+          </Link>
+          <Link href="/whiteboard?view=shortlisted" className="rounded-control hover:opacity-80">
+            <Metric value={concepts.shortlisted} caption="Shortlisted" />
+          </Link>
           <Link href="/advance" className="rounded-control hover:opacity-80">
             <Metric value={counts.inbox} caption="In the Advance" emphasis={counts.inbox > 0} />
           </Link>
@@ -37,7 +47,7 @@ async function Overview() {
           </Link>
         </div>
         <p className="max-w-reading text-body text-ink-body">
-          Concepts, review and what&apos;s running will show here once the Whiteboard exists.
+          Drafting, review and what&apos;s running will show here once drafts exist.
         </p>
       </section>
 

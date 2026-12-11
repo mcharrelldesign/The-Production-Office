@@ -6,7 +6,7 @@ _Human-led. Artificially staffed. Questionably supervised._
 
 ## Status
 
-**Milestone One, Slice 3: the Rider.** The owner signs in with an emailed code and invites people from The Crew; everyone in the office can capture ideas in the Advance, tag them, attach them to projects, marinate them on the Back Burner, archive and delete them. The Rider holds versioned brand knowledge, seeded from the brief's provisional direction; the owner edits and approves it, and everyone can read it. Concept generation comes next. `Docs/implementation-log.md` says exactly what works.
+**Milestone One, Slice 4: the Whiteboard (stand-in generator).** Sign in with an emailed code; invite people from The Crew. Capture ideas in the Advance and link them to projects; keep versioned brand knowledge in the Rider. On the Whiteboard, generate concepts from one idea or the whole idea bank, then shortlist, marinate or reject them. Generation currently uses a clearly labelled stand-in (mock) generator; the OpenAI connection is the next slice. `Docs/implementation-log.md` says exactly what works.
 
 ## Requirements
 

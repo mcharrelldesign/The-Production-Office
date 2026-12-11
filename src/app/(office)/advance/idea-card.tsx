@@ -1,4 +1,5 @@
-import { Button, Card, Meta, Tag } from "@/components/ui";
+import Link from "next/link";
+import { Button, buttonStyles, Card, Meta, Tag } from "@/components/ui";
 import type { IdeaRow, ProjectSummary } from "@/lib/db/ideas";
 import { linkLabel } from "@/lib/domain/ideas";
 import { DISCLOSURE, PROJECT_STAGE } from "@/lib/domain/vocabulary";
@@ -56,6 +57,15 @@ export function IdeaCard({
           {capturedBy} · {capturedOn}
         </Meta>
         <div className="flex flex-wrap items-center gap-8">
+          {idea.state !== "archived" && (
+            <Link
+              href={`/whiteboard?idea=${idea.id}`}
+              className={buttonStyles({ variant: "ghost", size: "compact" })}
+              aria-label={`Generate concepts from “${preview}”`}
+            >
+              Concepts
+            </Link>
+          )}
           {idea.state !== "archived" && <IdeaEditor idea={idea} projects={projects} label={`Edit “${preview}”`} />}
           {idea.state === "inbox" && <MoveButton id={idea.id} to="marinating" label="Marinate" preview={preview} />}
           {idea.state !== "inbox" && <MoveButton id={idea.id} to="inbox" label="Back to inbox" preview={preview} />}
