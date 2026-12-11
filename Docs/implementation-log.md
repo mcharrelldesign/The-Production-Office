@@ -24,7 +24,7 @@ Newest first. What changed, what's real, what's next. No claims beyond what was 
 - Tried by hand in the dev server: capture, edit, search, Marinate, Back Burner. No console errors.
 - The axe helper now waits for animations to settle; it had measured the edit dialog mid-fade.
 
-**Hosted:** the live site needs migration 0003 run in the Supabase SQL Editor (`npm run db:bundle`) before this code deploys. Until then the Advance can't load or save.
+**Hosted:** migration 0003 applied to the Production Office project through the SQL Editor; capture verified live by Megan. One earlier bundle run went into a different Supabase project by mistake, so the bundle now ends by reloading the API schema and reporting the Advance table count. Save and load errors name their cause (error code and database message only, never content).
 
 **Next.** Slice 3: the Rider (brand knowledge, versioned), then the Whiteboard and concept generation.
 
