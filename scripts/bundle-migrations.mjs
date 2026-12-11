@@ -62,8 +62,8 @@ lines.push(
   "-- Tell the Supabase data API to pick up new tables straight away.",
   "notify pgrst, 'reload schema';",
   "",
-  "-- Should say 4 once the Advance tables are in place.",
-  "select count(*) as advance_tables from pg_tables where schemaname = 'public' and tablename in ('ideas', 'projects', 'tags', 'idea_tags');",
+  "-- Lists every setup step this database has. The last one should be the newest file in supabase/migrations.",
+  "select count(*) as steps, max(version) as latest_step from supabase_migrations.schema_migrations;",
   "",
 );
 
